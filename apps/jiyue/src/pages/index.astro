@@ -229,7 +229,7 @@ const rel = await getLatestRelease();
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-            <span data-i18n="mob.l3"><strong>提供纯净 FOSS 风味</strong>：除官方签名 APK 外，亦提供面向 F-Droid 与 Obtainium 的纯净构建版本。</span>
+            <span data-i18n="mob.l3"><strong>纯净 FOSS 版本</strong>：除官方签名 APK 外，另提供面向 F-Droid 与 Obtainium 的纯净构建版本。</span>
           </li>
         </ul>
       </div>
@@ -315,7 +315,7 @@ const rel = await getLatestRelease();
       </div>
 
       <p class="dl-note" data-i18n="dl.note">
-        说明：桌面端安装包目前尚未购买代码签名证书，Windows SmartScreen 或 macOS 首次打开时可能会提示警告；WinGet 清单审核中。所有源码公开在 GitHub，可自行构建与校验。
+        安装提示：Windows 与 macOS 安装包目前尚未签名，首次打开时系统可能弹出安全提示（Windows 可选“仍要运行”，macOS 请在访达中右键“打开”）。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。
       </p>
     </div>
   </section>
@@ -323,28 +323,29 @@ const rel = await getLatestRelease();
   <section class="section" id="boundaries">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker" data-i18n="bd.kicker">路线图与边界</span>
-        <h2 class="section-title" data-i18n="bd.title">把一件事做好，也坦白不做什么。</h2>
+        <span class="section-kicker" data-i18n="bd.kicker">设计取舍</span>
+        <h2 class="section-title" data-i18n="bd.title">把力气花在写字和找回上。</h2>
       </div>
 
       <div class="boundary-grid">
         <article class="boundary-card is-yes">
-          <h3 data-i18n="bd.nextTitle">接下来会做</h3>
+          <h3 data-i18n="bd.nextTitle">后续规划</h3>
           <ul class="boundary-list">
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n1"><strong>更多真实同步验证</strong>：扩展 S3 服务商覆盖，完成真实 WebDAV 服务器验证与同步后自动重载。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n2"><strong>macOS / Linux 桌面细节</strong>：完善自定义标题栏拖拽、边缘缩放与阴影，随包附带字体。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n3"><strong>安装包签名与直出 PDF</strong>：接入代码签名/公证证书，补齐不经浏览器的 PDF 导出。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n4"><strong>iOS 客户端评估</strong>：在现有 jiyue-ffi 核心之上继续推进全平台覆盖。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n1"><strong>更稳的多端同步</strong>：支持更多 S3 服务商与 WebDAV 服务，并在同步更新后自动刷新当前打开的笔记。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n2"><strong>跨平台桌面体验</strong>：继续完善 macOS 与 Linux 的窗口交互细节，并随安装包内置字体，让不同系统排版一致。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n3"><strong>签名安装包与 PDF 导出</strong>：逐步接入 Windows / macOS 代码签名，并提供不经浏览器的原生 PDF 导出。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n4"><strong>iOS 客户端</strong>：基于同一套 Rust 核心评估后续 iOS 端支持。</span></li>
           </ul>
         </article>
 
         <article class="boundary-card is-no">
-          <h3 data-i18n="bd.noTitle">明确不计划做</h3>
+          <h3 data-i18n="bd.noTitle">不会加入的功能</h3>
           <ul class="boundary-list">
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x1"><strong>插件系统</strong>：功能直接写进主程序，省掉折腾插件和版本兼容的麻烦。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x2"><strong>画布或白板</strong>：专注文字与结构化 Markdown。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：笔记始终保持普通纯文本 .md 文件。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x4"><strong>数据库视图与实时多人协作</strong>：霁月是个人笔记应用，不是数据库或协同文档。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x1"><strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x2"><strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x4"><strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x5"><strong>实时多人协作</strong>：冲突合并只发生在你自己的多台设备之间，省掉账号和云端协同服务，离线写作才能简单可靠。</span></li>
           </ul>
         </article>
       </div>
@@ -372,7 +373,7 @@ const rel = await getLatestRelease();
         <details>
           <summary data-i18n="faq.q2">霁月需要联网吗？会收集遥测数据吗？</summary>
           <div class="faq-body">
-            <p data-i18n="faq.a2">完全不需要。所有写作、搜索、图谱与本地历史都在离线状态下运行。没有遥测统计，也不会自动发送崩溃报告（崩溃日志仅保存在笔记库内的 <code>.jiyue/crash.log</code>）。网络仅在你主动开启 S3 / WebDAV 同步或 AI 助手时使用。</p>
+            <p data-i18n="faq.a2">不需要。写作、搜索、图谱与本地历史都可以在离线环境下使用。应用不含遥测统计，也不会自动上传崩溃报告；崩溃信息只保存在笔记库内的 <code>.jiyue/crash.log</code>。只有你主动开启 S3 / WebDAV 同步或 AI 助手时才会联网。</p>
           </div>
         </details>
 
@@ -393,7 +394,7 @@ const rel = await getLatestRelease();
         <details>
           <summary data-i18n="faq.q5">安装时提示“未知发布者”或无法直接打开怎么办？</summary>
           <div class="faq-body">
-            <p data-i18n="faq.a5">桌面端暂未购买代码签名证书。Windows 上如遇 SmartScreen 警告可选择“仍要运行”，macOS 上首次打开请在访达中右键点击应用并选择“打开”。如果你更倾向验证来源，所有源码与构建流水线均公开在 GitHub。</p>
+            <p data-i18n="faq.a5">桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。</p>
           </div>
         </details>
       </div>
@@ -469,7 +470,7 @@ const rel = await getLatestRelease();
       "mob.desc": "Android 客户端基于 Flutter 构建，通过 jiyue-ffi 与桌面端共享核心逻辑和同一套配色。五种主题、随手记与待办以及阅读排版保持一致。",
       "mob.l1": "<strong>扫码免手输配对</strong>：桌面设置页生成二维码，手机扫码即可导入 S3、AI 与 Memos 配置。",
       "mob.l2": "<strong>自有存储同步</strong>：支持 S3 兼容存储桶（含远端版本历史）与 WebDAV 三方合并，冲突保留两份副本。",
-      "mob.l3": "<strong>提供纯净 FOSS 风味</strong>：除官方签名 APK 外，亦提供面向 F-Droid 与 Obtainium 的纯净构建版本。",
+      "mob.l3": "<strong>纯净 FOSS 版本</strong>：除官方签名 APK 外，另提供面向 F-Droid 与 Obtainium 的纯净构建版本。",
       "dl.kicker": `下载 · ${rel.tag}`,
       "dl.title": "选择你的平台。",
       "dl.desc": "所有构建产物均由 GitHub Actions 自动编译并附带 SHA256SUMS 校验文件。",
@@ -483,32 +484,33 @@ const rel = await getLatestRelease();
       "dl.foss": "FOSS 版 .apk",
       "dl.copy": "复制",
       "dl.copied": "已复制",
-      "dl.note": "说明：桌面端安装包目前尚未购买代码签名证书，Windows SmartScreen 或 macOS 首次打开时可能会提示警告；WinGet 清单审核中。所有源码公开在 GitHub，可自行构建与校验。",
-      "bd.kicker": "路线图与边界",
-      "bd.title": "把一件事做好，也坦白不做什么。",
-      "bd.nextTitle": "接下来会做",
-      "bd.n1": "<strong>更多真实同步验证</strong>：扩展 S3 服务商覆盖，完成真实 WebDAV 服务器验证与同步后自动重载。",
-      "bd.n2": "<strong>macOS / Linux 桌面细节</strong>：完善自定义标题栏拖拽、边缘缩放与阴影，随包附带字体。",
-      "bd.n3": "<strong>安装包签名与直出 PDF</strong>：接入代码签名/公证证书，补齐不经浏览器的 PDF 导出。",
-      "bd.n4": "<strong>iOS 客户端评估</strong>：在现有 jiyue-ffi 核心之上继续推进全平台覆盖。",
-      "bd.noTitle": "明确不计划做",
-      "bd.x1": "<strong>插件系统</strong>：功能直接写进主程序，省掉折腾插件和版本兼容的麻烦。",
-      "bd.x2": "<strong>画布或白板</strong>：专注文字与结构化 Markdown。",
-      "bd.x3": "<strong>块级文档模型</strong>：笔记始终保持普通纯文本 .md 文件。",
-      "bd.x4": "<strong>数据库视图与实时多人协作</strong>：霁月是个人笔记应用，不是数据库或协同文档。",
+      "dl.note": "安装提示：Windows 与 macOS 安装包目前尚未签名，首次打开时系统可能弹出安全提示（Windows 可选“仍要运行”，macOS 请在访达中右键“打开”）。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。",
+      "bd.kicker": "设计取舍",
+      "bd.title": "把力气花在写字和找回上。",
+      "bd.nextTitle": "后续规划",
+      "bd.n1": "<strong>更稳的多端同步</strong>：支持更多 S3 服务商与 WebDAV 服务，并在同步更新后自动刷新当前打开的笔记。",
+      "bd.n2": "<strong>跨平台桌面体验</strong>：继续完善 macOS 与 Linux 的窗口交互细节，并随安装包内置字体，让不同系统排版一致。",
+      "bd.n3": "<strong>签名安装包与 PDF 导出</strong>：逐步接入 Windows / macOS 代码签名，并提供不经浏览器的原生 PDF 导出。",
+      "bd.n4": "<strong>iOS 客户端</strong>：基于同一套 Rust 核心评估后续 iOS 端支持。",
+      "bd.noTitle": "不会加入的功能",
+      "bd.x1": "<strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。",
+      "bd.x2": "<strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。",
+      "bd.x3": "<strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。",
+      "bd.x4": "<strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。",
+      "bd.x5": "<strong>实时多人协作</strong>：冲突合并只发生在你自己的多台设备之间，省掉账号和云端协同服务，离线写作才能简单可靠。",
       "faq.title": "常见问题",
       "faq.expandAll": "展开全部",
       "faq.collapseAll": "收起全部",
       "faq.q1": "可以直接打开我现有的 Obsidian 笔记库吗？",
       "faq.a1": "可以，无需转换格式。直接选择你的笔记库文件夹即可，标准双链 <code>[[note]]</code>、嵌入 <code>![[embed]]</code>、块引用与 YAML 属性均可识别。霁月不会读取或修改 <code>.obsidian</code> 目录，也请避免同时在两个应用里编辑同一篇笔记或同时开启两套同步。",
       "faq.q2": "霁月需要联网吗？会收集遥测数据吗？",
-      "faq.a2": "完全不需要。所有写作、搜索、图谱与本地历史都在离线状态下运行。没有遥测统计，也不会自动发送崩溃报告（崩溃日志仅保存在笔记库内的 <code>.jiyue/crash.log</code>）。网络仅在你主动开启 S3 / WebDAV 同步或 AI 助手时使用。",
+      "faq.a2": "不需要。写作、搜索、图谱与本地历史都可以在离线环境下使用。应用不含遥测统计，也不会自动上传崩溃报告；崩溃信息只保存在笔记库内的 <code>.jiyue/crash.log</code>。只有你主动开启 S3 / WebDAV 同步或 AI 助手时才会联网。",
       "faq.q3": "删掉 .jiyue 文件夹会不会丢笔记？",
       "faq.a3": "不会。你的笔记是文件夹里的普通 <code>.md</code> 文件。删除 <code>.jiyue</code> 只会清除本地版本历史、恢复副本、搜索索引和同步状态；删除的笔记则在 <code>.trash</code> 目录中，可随时恢复。",
       "faq.q4": "同步与 AI 助手的密钥存在哪里？",
       "faq.a4": "密钥保存在用户配置目录下的 <code>credentials.toml</code> 中（仅当前用户可读，不会写入笔记库、不会同步、也不会记入日志），亦支持通过 <code>env:NAME</code> 或 <code>cmd:COMMAND</code> 读取。AI 提问前会展示将发送的内容预览，排除的文件夹和标签永远不会发出。",
       "faq.q5": "安装时提示“未知发布者”或无法直接打开怎么办？",
-      "faq.a5": "桌面端暂未购买代码签名证书。Windows 上如遇 SmartScreen 警告可选择“仍要运行”，macOS 上首次打开请在访达中右键点击应用并选择“打开”。如果你更倾向验证来源，所有源码与构建流水线均公开在 GitHub。",
+      "faq.a5": "桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。",
       "ft.hub": "初霁",
       "ft.roadmap": "路线图",
       "ft.sync": "同步文档",
@@ -567,7 +569,7 @@ const rel = await getLatestRelease();
       "mob.desc": "The Flutter Android app shares core logic via jiyue-ffi and uses the exact same design token system across all five themes.",
       "mob.l1": "<strong>QR pairing</strong>: Generate a code in desktop settings to import S3, AI, and Memos setup on Android without retyping.",
       "mob.l2": "<strong>Own your sync</strong>: Three-way merge over S3 (with remote version history) or WebDAV, preserving both copies on conflict.",
-      "mob.l3": "<strong>FOSS flavor included</strong>: Official signed APK plus a pure source-built flavor for F-Droid and Obtainium.",
+      "mob.l3": "<strong>FOSS build included</strong>: Official signed APK plus a pure source-built version for F-Droid and Obtainium.",
       "dl.kicker": `Download · ${rel.tag}`,
       "dl.title": "Pick your platform.",
       "dl.desc": "All artifacts are built by GitHub Actions and shipped with SHA256SUMS checksums.",
@@ -581,31 +583,32 @@ const rel = await getLatestRelease();
       "dl.foss": "FOSS .apk",
       "dl.copy": "Copy",
       "dl.copied": "Copied",
-      "dl.note": "Note: Desktop installers are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may warn on first launch; WinGet manifest is under review.",
-      "bd.kicker": "Roadmap & Scope",
-      "bd.title": "Do one thing well, and be clear about the rest.",
-      "bd.nextTitle": "Up next",
-      "bd.n1": "<strong>More real-world sync testing</strong>: Additional S3 providers, real WebDAV verification, and auto-reload after sync.",
-      "bd.n2": "<strong>macOS & Linux polish</strong>: Title-bar dragging, edge resizing, shadows, and bundled fonts.",
-      "bd.n3": "<strong>Signed installers & native PDF</strong>: Code-signing certificates and direct PDF export without a browser.",
-      "bd.n4": "<strong>iOS exploration</strong>: Evaluating an iOS client on top of jiyue-ffi.",
-      "bd.noTitle": "Not planned",
-      "bd.x1": "<strong>Plugin system</strong>: Features are built into the app itself.",
-      "bd.x2": "<strong>Canvas or whiteboard</strong>: Focused on structured Markdown writing.",
-      "bd.x3": "<strong>Block-based storage</strong>: Notes always remain plain .md files.",
-      "bd.x4": "<strong>Database views & real-time co-editing</strong>: Built for personal notes, not spreadsheets or live docs.",
+      "dl.note": "Note: Windows and macOS installers are not signed yet, so your OS may show a security prompt on first launch (Windows: “Run anyway”; macOS: right-click → “Open”). All releases include SHA256SUMS checksums and full source on GitHub.",
+      "bd.kicker": "Design choices",
+      "bd.title": "Focused on writing and finding your notes.",
+      "bd.nextTitle": "Planned",
+      "bd.n1": "<strong>Broader sync support</strong>: Wider S3 provider coverage, improved WebDAV reliability, and automatic reload for open notes after sync.",
+      "bd.n2": "<strong>Desktop consistency</strong>: Better window handling on macOS and Linux, plus bundled fonts so notes render consistently across systems.",
+      "bd.n3": "<strong>Signed installers & PDF export</strong>: Code-signed Windows and macOS releases, along with direct PDF export without a browser.",
+      "bd.n4": "<strong>iOS app</strong>: Exploring an iOS client on top of the same Rust core.",
+      "bd.noTitle": "What we leave out",
+      "bd.x1": "<strong>Plugin system</strong>: Plugins often slow startup and break across updates. Live preview, wikilinks, graph view, math, diagrams, and sync are built straight in so it works out of the box.",
+      "bd.x2": "<strong>Canvas or whiteboard</strong>: Jiyue stays centered on Markdown writing, wikilinks, and daily notes instead of turning into a heavy visual tool.",
+      "bd.x3": "<strong>Block-based storage</strong>: Proprietary block trees lock notes into one app. Plain .md files stay readable in any editor years from now.",
+      "bd.x4": "<strong>Database query views</strong>: Spreadsheet-style queries turn note-taking into system maintenance. Folders, tags, wikilinks, and full-text search keep things lighter.",
+      "bd.x5": "<strong>Real-time co-editing</strong>: Sync merges changes across your own devices only. Skipping shared cloud accounts keeps offline writing simple and reliable.",
       "faq.title": "FAQ",
       "faq.expandAll": "Expand all",
       "faq.collapseAll": "Collapse all",
       "faq.q1": "Can I open my existing Obsidian vault directly?",
       "faq.a1": "Yes, with no conversion. Select your folder directly—<code>[[wikilinks]]</code>, <code>![[embeds]]</code>, block refs, and YAML frontmatter work out of the box. Jiyue never reads or edits <code>.obsidian</code>.",
       "faq.q2": "Does Jiyue need the internet or send telemetry?",
-      "faq.a2": "No. Everything runs offline with zero telemetry and no automatic crash reporting (crash logs stay in <code>.jiyue/crash.log</code>). Network access happens only when you enable sync or AI.",
+      "faq.a2": "No. Writing, search, graph view, and local history all work offline with no telemetry and no automatic crash reporting (logs stay in <code>.jiyue/crash.log</code>). Network access happens only when you enable sync or AI.",
       "faq.q3": "Will deleting .jiyue remove my notes?",
       "faq.a3": "No. Your notes are ordinary <code>.md</code> files. Removing <code>.jiyue</code> clears only local history, recovery copies, search indexes, and sync state. Deleted notes go to <code>.trash</code>.",
       "faq.q4": "Where are sync and AI credentials stored?",
       "faq.a4": "In owner-only <code>credentials.toml</code> inside your user config directory (never inside the vault, never synced or logged), or loaded via <code>env:NAME</code> / <code>cmd:COMMAND</code>. AI shows a preview before sending.",
-      "faq.q5": "Why does the installer warn about an unknown publisher?",
+      "faq.q5": "Why does the installer show a security prompt on first launch?",
       "faq.a5": "Desktop installers are not code-signed yet. On Windows you can choose “Run anyway”, and on macOS right-click the app and choose “Open” on first launch.",
       "ft.hub": "Chuji",
       "ft.roadmap": "Roadmap",
