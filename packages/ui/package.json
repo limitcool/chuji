@@ -1,0 +1,12 @@
+{
+  "name": "@chuji/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/base.css": "./src/styles/base.css",
+    "./layouts/BaseLayout.astro": "./src/layouts/BaseLayout.astro",
+    "./scripts/site.ts": "./src/scripts/site.ts"
+  }
+}

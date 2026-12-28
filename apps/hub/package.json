@@ -1,0 +1,15 @@
+{
+  "name": "@chuji/hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4174",
+    "build": "astro build",
+    "preview": "astro preview --port 4174"
+  },
+  "dependencies": {
+    "@chuji/ui": "workspace:*",
+    "astro": "^6.3.1"
+  }
+}

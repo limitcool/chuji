@@ -1,0 +1,772 @@
+---
+import BaseLayout from "@chuji/ui/layouts/BaseLayout.astro";
+import "../styles/jiyue.css";
+import { getLatestRelease } from "../lib/release";
+
+const rel = await getLatestRelease();
+---
+
+<BaseLayout
+  title="霁月 Jiyue — 安静、本地优先的 Markdown 笔记应用"
+  description="一款本地优先的 Markdown 笔记应用。桌面端基于 Rust + GPUI 原生构建，Android 端共享 Rust 核心。没有账号，没有数据库，笔记就是普通文件夹里的 .md 文件。"
+  brandName="霁月"
+  brandEn="Jiyue"
+  brandLogo="/images/logo.png"
+  brandHref="#top"
+  favicon="/images/favicon.png"
+  githubUrl="https://github.com/limitcool/jiyue"
+  navItems={[
+    { label: "特性", href: "#features", i18n: "nav.features" },
+    { label: "移动端", href: "#mobile", i18n: "nav.mobile" },
+    { label: "下载", href: "#download", i18n: "nav.download" },
+    { label: "常见问题", href: "#faq", i18n: "nav.faq" },
+  ]}
+  footerLinks={[
+    { label: "初霁", href: "https://apps.init.cool", i18n: "ft.hub", external: true },
+    { label: "路线图", href: "https://github.com/limitcool/jiyue/blob/main/ROADMAP.md", i18n: "ft.roadmap", external: true },
+    { label: "同步文档", href: "https://github.com/limitcool/jiyue/blob/main/docs/sync.md", i18n: "ft.sync", external: true },
+    { label: "AI 文档", href: "https://github.com/limitcool/jiyue/blob/main/docs/ai.md", i18n: "ft.ai", external: true },
+    { label: "快捷键", href: "https://github.com/limitcool/jiyue/blob/main/docs/shortcuts.md", i18n: "ft.keys", external: true },
+    { label: "安全说明", href: "https://github.com/limitcool/jiyue/blob/main/SECURITY.md", i18n: "ft.sec", external: true },
+  ]}
+  footerMeta="MIT OR Apache-2.0 · limitcool"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <a class="release-pill" href={rel.releaseUrl} target="_blank" rel="noopener">
+          <span class="release-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.pill">{rel.tag} · 公开测试版 · 四端覆盖</span>
+        </a>
+
+        <h1 data-i18n="hero.title">像雨后的夜空，安静地记笔记。</h1>
+
+        <p class="hero-lead" data-i18n="hero.lead">
+          本地优先的 Markdown 笔记应用。桌面端基于 Rust + GPUI 原生构建，Android 端共享同一套 Rust 核心。没有账号，没有数据库，笔记就是文件夹里的普通 .md 文件。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" id="hero-primary-dl" href="#download">
+            <span data-i18n="hero.ctaPrimary">下载霁月 {rel.tag}</span>
+          </a>
+          <a class="btn-secondary" href="#download" data-i18n="hero.ctaSecondary">查看全部平台</a>
+        </div>
+
+        <div class="hero-meta">
+          <span data-i18n="hero.meta1">MIT OR Apache-2.0 开源</span>
+          <span data-i18n="hero.meta2">无遥测、离线可用</span>
+          <span data-i18n="hero.meta3">直接打开 Obsidian 笔记库</span>
+        </div>
+
+        <p class="hero-theme-note" id="theme-status" aria-live="polite" data-i18n="hero.themeHint">
+          右上角五颗色点可体验产品真实配色：墨 · 纸 · 苔 · 石墨 · 雾
+        </p>
+      </div>
+
+      <div class="hero-stage">
+        <div class="window-frame">
+          <img class="hero-img-ink" src="/images/hero-ink.png" width="1440" height="900" alt="霁月桌面端「墨」主题实时预览界面" />
+          <img class="hero-img-paper" src="/images/hero-paper.png" width="1440" height="900" alt="霁月桌面端「纸」主题实时预览界面" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ethos">
+    <div class="container ethos-grid">
+      <aside class="origin-note">
+        <div class="origin-head">
+          <img src="/images/logo.png" width="48" height="48" alt="霁月图标" />
+          <div>
+            <div class="origin-word">霁月</div>
+            <div class="origin-pinyin">jì yuè · Jiyue</div>
+          </div>
+        </div>
+        <blockquote data-i18n="ethos.quote">“胸怀洒落，如光风霁月。”</blockquote>
+        <p data-i18n="ethos.origin">
+          “霁”指雨停云散、天色放晴，霁月是雨后的那一轮明月。希望这个笔记工具也一样安静、清澈，不抢走你对文字的注意力。
+        </p>
+      </aside>
+
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <h3 data-i18n="p1.title">普通 .md 文件</h3>
+          <p data-i18n="p1.desc">没有账号、数据库和私有格式。所有历史、索引和状态都放在隐藏的 .jiyue 目录里；即便不再使用霁月，笔记依然可以直接打开。</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 data-i18n="p2.title">兼容 Obsidian 笔记库</h3>
+          <p data-i18n="p2.desc">直接打开已有文件夹即可使用，支持 [[双链]]、![[嵌入]]、^块引用 与 YAML 属性。霁月不读取、不修改、也不上传 .obsidian 目录。</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 data-i18n="p3.title">原生性能，中文优先</h3>
+          <p data-i18n="p3.desc">桌面端基于 Zed 编辑器的 GPUI 框架构建，单个独立可执行文件、无内置浏览器。全文索引按中文二元组建立，无需词典即可检索。</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 data-i18n="p4.title">原子保存与零遥测</h3>
+          <p data-i18n="p4.desc">先写临时文件并落盘，再替换旧文件；未保存内容自动保留恢复副本。无任何统计与崩溃上报，网络仅在你启用同步或 AI 时使用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="feat.kicker">实拍界面</span>
+        <h2 class="section-title" data-i18n="feat.title">你需要的功能都在，且保持克制。</h2>
+        <p class="section-desc" data-i18n="feat.desc">从实时预览、公式图表、知识图谱到中文全文检索和本地版本对比，全部内置于原生应用之中。</p>
+      </div>
+
+      <div class="showcase-tabs">
+        <div class="tablist-wrap">
+          <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="核心界面预览">
+            <button class="tab-btn" type="button" role="tab" id="tab-widgets" aria-selected="true" focusgroupstart data-i18n="tab.widgets">公式与图表</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-graph" aria-selected="false" data-i18n="tab.graph">知识图谱</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-search" aria-selected="false" data-i18n="tab.search">中文搜索</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-history" aria-selected="false" data-i18n="tab.history">版本历史</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-preview" aria-selected="false" data-i18n="tab.preview">实时预览</button>
+          </div>
+        </div>
+
+        <div class="tab-panels">
+          <div role="tabpanel" aria-labelledby="tab-widgets" tabindex="0">
+            <div class="panel-inner">
+              <div class="window-frame">
+                <img src="/images/widgets.png" width="1440" height="900" alt="LaTeX 公式、Mermaid 流程图与代码高亮" />
+              </div>
+              <div class="panel-caption">
+                <p data-i18n="cap.widgets">不依赖内置浏览器，直接渲染行内与块级 LaTeX 公式、Mermaid 流程图 / 时序图以及带复制按钮的多语言代码块。</p>
+                <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>J</kbd> <span data-i18n="kbd.ai">选区润色（可选）</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-graph" hidden="until-found">
+            <div class="panel-inner">
+              <div class="window-frame">
+                <img src="/images/graph.png" width="1440" height="900" alt="知识图谱视图" />
+              </div>
+              <div class="panel-caption">
+                <p data-i18n="cap.graph">由双链与标签构成的知识网络，支持按标签筛选、隐藏孤立笔记以及围绕鼠标指针平滑缩放。</p>
+                <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>G</kbd> <span data-i18n="kbd.graph">知识图谱</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-search" hidden="until-found">
+            <div class="panel-inner">
+              <div class="window-frame">
+                <img src="/images/search.png" width="1440" height="900" alt="中文全文搜索与命中高亮" />
+              </div>
+              <div class="panel-caption">
+                <p data-i18n="cap.search">后台线程增量索引，中文无需词典即可精准命中；支持短语引号、-排除、OR 以及 tag: / path: / file: / title: 过滤语法。</p>
+                <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> <span data-i18n="kbd.search">全文搜索</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-history" hidden="until-found">
+            <div class="panel-inner">
+              <div class="window-frame">
+                <img src="/images/history.png" width="1440" height="900" alt="本地版本历史与差异对比" />
+              </div>
+              <div class="panel-caption">
+                <p data-i18n="cap.history">每次保存都会在 .jiyue/history 中留存快照，可随时查看行级差异并一键恢复；恢复前还会先把当前内容存为一个版本。</p>
+                <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>S</kbd> <span data-i18n="kbd.save">立即保存快照</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-preview" hidden="until-found">
+            <div class="panel-inner">
+              <div class="window-frame">
+                <img class="hero-img-ink" src="/images/hero-ink.png" width="1440" height="900" alt="实时预览（墨色主题）" />
+                <img class="hero-img-paper" src="/images/hero-paper.png" width="1440" height="900" alt="实时预览（纸色主题）" />
+              </div>
+              <div class="panel-caption">
+                <p data-i18n="cap.preview">光标所在行显示 Markdown 源码，其余位置呈现渲染结果；表格、提示块、任务列表与属性栏随时可用，底部可切回源码或阅读模式。</p>
+                <span class="kbd-hint"><kbd>/</kbd> <span data-i18n="kbd.slash">插入菜单</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mobile">
+    <div class="container mobile-grid">
+      <div>
+        <span class="section-kicker" data-i18n="mob.kicker">跨端体验</span>
+        <h2 class="section-title" data-i18n="mob.title">桌面写长文，手机随时记。</h2>
+        <p class="section-desc" data-i18n="mob.desc">
+          Android 客户端基于 Flutter 构建，通过 jiyue-ffi 与桌面端共享核心逻辑和同一套配色。五种主题、随手记与待办以及阅读排版保持一致。
+        </p>
+
+        <ul class="mobile-list">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            <span data-i18n="mob.l1"><strong>扫码免手输配对</strong>：桌面设置页生成二维码，手机扫码即可导入 S3、AI 与 Memos 配置。</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            <span data-i18n="mob.l2"><strong>自有存储同步</strong>：支持 S3 兼容存储桶（含远端版本历史）与 WebDAV 三方合并，冲突保留两份副本。</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            <span data-i18n="mob.l3"><strong>提供纯净 FOSS 风味</strong>：除官方签名 APK 外，亦提供面向 F-Droid 与 Obtainium 的纯净构建版本。</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mobile-shot">
+        <img src="/images/mobile.png" width="1600" height="900" alt="霁月 Android 移动端：墨色首页、纸色阅读与外观设置" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="dl.kicker">下载 · {rel.tag}</span>
+        <h2 class="section-title" data-i18n="dl.title">选择你的平台。</h2>
+        <p class="section-desc" data-i18n="dl.desc">所有构建产物均由 GitHub Actions 自动编译并附带 SHA256SUMS 校验文件。</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card" data-platform="windows">
+          <div class="dl-top">
+            <h3 class="dl-title">Windows</h3>
+            <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
+          </div>
+          <p class="dl-sub" data-i18n="dl.winSub">Windows 10 / 11 · 按用户安装，无需管理员权限，亦提供免安装便携版。</p>
+          <div class="dl-links">
+            <a class="dl-link primary" href={rel.winX64Msi} target="_blank" rel="noopener">x64 .msi</a>
+            <a class="dl-link" href={rel.winArm64Msi} target="_blank" rel="noopener">ARM64 .msi</a>
+            <a class="dl-link" href={rel.winX64Portable} target="_blank" rel="noopener" data-i18n="dl.portable">x64 便携版</a>
+          </div>
+          <div class="cmd-row">
+            <code>winget install limitcool.Jiyue</code>
+            <button class="copy-btn" type="button" data-copy="winget install limitcool.Jiyue" data-i18n="dl.copy">复制</button>
+          </div>
+        </article>
+
+        <article class="dl-card" data-platform="macos">
+          <div class="dl-top">
+            <h3 class="dl-title">macOS</h3>
+            <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
+          </div>
+          <p class="dl-sub" data-i18n="dl.macSub">Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。</p>
+          <div class="dl-links">
+            <a class="dl-link primary" href={rel.macArm64Dmg} target="_blank" rel="noopener">Apple Silicon .dmg</a>
+            <a class="dl-link" href={rel.macX64Dmg} target="_blank" rel="noopener">Intel .dmg</a>
+          </div>
+        </article>
+
+        <article class="dl-card" data-platform="linux">
+          <div class="dl-top">
+            <h3 class="dl-title">Linux</h3>
+            <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
+          </div>
+          <p class="dl-sub" data-i18n="dl.linuxSub">支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。</p>
+          <div class="dl-links">
+            {rel.linuxDebX64 ? (
+              <a class="dl-link primary" href={rel.linuxDebX64} target="_blank" rel="noopener">x86_64 .deb</a>
+            ) : null}
+            {rel.linuxAppImageX64 ? (
+              <a class={`dl-link ${rel.linuxDebX64 ? "" : "primary"}`} href={rel.linuxAppImageX64} target="_blank" rel="noopener">x86_64 .AppImage</a>
+            ) : null}
+            {!rel.linuxDebX64 && !rel.linuxAppImageX64 && (
+              <a class="dl-link primary" href={rel.releaseUrl} target="_blank" rel="noopener">.deb / AppImage</a>
+            )}
+          </div>
+          <div class="cmd-row">
+            <code>yay -S jiyue-bin</code>
+            <button class="copy-btn" type="button" data-copy="yay -S jiyue-bin" data-i18n="dl.copy">复制</button>
+          </div>
+        </article>
+
+        <article class="dl-card" data-platform="android">
+          <div class="dl-top">
+            <h3 class="dl-title">Android</h3>
+            <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
+          </div>
+          <p class="dl-sub" data-i18n="dl.andSub">通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。</p>
+          <div class="dl-links">
+            <a class="dl-link primary" href={rel.androidApk} target="_blank" rel="noopener" data-i18n="dl.apk">正式版 .apk</a>
+            <a class="dl-link" href={rel.androidFossApk} target="_blank" rel="noopener" data-i18n="dl.foss">FOSS 版 .apk</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="dl-note" data-i18n="dl.note">
+        说明：桌面端安装包目前尚未购买代码签名证书，Windows SmartScreen 或 macOS 首次打开时可能会提示警告；WinGet 清单审核中。所有源码公开在 GitHub，可自行构建与校验。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="boundaries">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="bd.kicker">路线图与边界</span>
+        <h2 class="section-title" data-i18n="bd.title">把一件事做好，也坦白不做什么。</h2>
+      </div>
+
+      <div class="boundary-grid">
+        <article class="boundary-card is-yes">
+          <h3 data-i18n="bd.nextTitle">接下来会做</h3>
+          <ul class="boundary-list">
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n1"><strong>更多真实同步验证</strong>：扩展 S3 服务商覆盖，完成真实 WebDAV 服务器验证与同步后自动重载。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n2"><strong>macOS / Linux 桌面细节</strong>：完善自定义标题栏拖拽、边缘缩放与阴影，随包附带字体。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n3"><strong>安装包签名与直出 PDF</strong>：接入代码签名/公证证书，补齐不经浏览器的 PDF 导出。</span></li>
+            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n4"><strong>iOS 客户端评估</strong>：在现有 jiyue-ffi 核心之上继续推进全平台覆盖。</span></li>
+          </ul>
+        </article>
+
+        <article class="boundary-card is-no">
+          <h3 data-i18n="bd.noTitle">明确不计划做</h3>
+          <ul class="boundary-list">
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x1"><strong>插件系统</strong>：功能直接写进主程序，省掉折腾插件和版本兼容的麻烦。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x2"><strong>画布或白板</strong>：专注文字与结构化 Markdown。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：笔记始终保持普通纯文本 .md 文件。</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x4"><strong>数据库视图与实时多人协作</strong>：霁月是个人笔记应用，不是数据库或协同文档。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="faq-head">
+        <div class="section-header" style="margin-bottom:0">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+        </div>
+        <button class="tool-btn" id="faq-toggle-all" type="button" aria-expanded="false" data-i18n="faq.expandAll">展开全部</button>
+      </div>
+
+      <div class="accordion" id="faq-accordion">
+        <details>
+          <summary data-i18n="faq.q1">可以直接打开我现有的 Obsidian 笔记库吗？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a1">可以，无需转换格式。直接选择你的笔记库文件夹即可，标准双链 <code>[[note]]</code>、嵌入 <code>![[embed]]</code>、块引用与 YAML 属性均可识别。霁月不会读取或修改 <code>.obsidian</code> 目录，也请避免同时在两个应用里编辑同一篇笔记或同时开启两套同步。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq.q2">霁月需要联网吗？会收集遥测数据吗？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a2">完全不需要。所有写作、搜索、图谱与本地历史都在离线状态下运行。没有遥测统计，也不会自动发送崩溃报告（崩溃日志仅保存在笔记库内的 <code>.jiyue/crash.log</code>）。网络仅在你主动开启 S3 / WebDAV 同步或 AI 助手时使用。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq.q3">删掉 .jiyue 文件夹会不会丢笔记？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a3">不会。你的笔记是文件夹里的普通 <code>.md</code> 文件。删除 <code>.jiyue</code> 只会清除本地版本历史、恢复副本、搜索索引和同步状态；删除的笔记则在 <code>.trash</code> 目录中，可随时恢复。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq.q4">同步与 AI 助手的密钥存在哪里？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a4">密钥保存在用户配置目录下的 <code>credentials.toml</code> 中（仅当前用户可读，不会写入笔记库、不会同步、也不会记入日志），亦支持通过 <code>env:NAME</code> 或 <code>cmd:COMMAND</code> 读取。AI 提问前会展示将发送的内容预览，排除的文件夹和标签永远不会发出。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq.q5">安装时提示“未知发布者”或无法直接打开怎么办？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a5">桌面端暂未购买代码签名证书。Windows 上如遇 SmartScreen 警告可选择“仍要运行”，macOS 上首次打开请在访达中右键点击应用并选择“打开”。如果你更倾向验证来源，所有源码与构建流水线均公开在 GitHub。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ rel }}>
+  window.__JIYUE_REL__ = rel;
+</script>
+
+<script>
+  import { initChujiSite, type Lang } from "@chuji/ui/scripts/site.ts";
+
+  interface RelData {
+    version: string;
+    tag: string;
+    releaseUrl: string;
+    winX64Msi: string;
+    macArm64Dmg: string;
+    linuxDebX64?: string;
+    linuxAppImageX64?: string;
+    androidApk: string;
+  }
+
+  const rel = (window as unknown as { __JIYUE_REL__: RelData }).__JIYUE_REL__;
+
+  const I18N: Record<Lang, Record<string, string>> = {
+    zh: {
+      "nav.features": "特性",
+      "nav.mobile": "移动端",
+      "nav.download": "下载",
+      "nav.faq": "常见问题",
+      "hero.pill": `${rel.tag} · 公开测试版 · 四端覆盖`,
+      "hero.title": "像雨后的夜空，安静地记笔记。",
+      "hero.lead": "本地优先的 Markdown 笔记应用。桌面端基于 Rust + GPUI 原生构建，Android 端共享同一套 Rust 核心。没有账号，没有数据库，笔记就是文件夹里的普通 .md 文件。",
+      "hero.ctaPrimary": `下载霁月 ${rel.tag}`,
+      "hero.ctaSecondary": "查看全部平台",
+      "hero.meta1": "MIT OR Apache-2.0 开源",
+      "hero.meta2": "无遥测、离线可用",
+      "hero.meta3": "直接打开 Obsidian 笔记库",
+      "hero.themeHint": "右上角五颗色点可体验产品真实配色：墨 · 纸 · 苔 · 石墨 · 雾",
+      "ethos.quote": "“胸怀洒落，如光风霁月。”",
+      "ethos.origin": "“霁”指雨停云散、天色放晴，霁月是雨后的那一轮明月。希望这个笔记工具也一样安静、清澈，不抢走你对文字的注意力。",
+      "p1.title": "普通 .md 文件",
+      "p1.desc": "没有账号、数据库和私有格式。所有历史、索引和状态都放在隐藏的 .jiyue 目录里；即便不再使用霁月，笔记依然可以直接打开。",
+      "p2.title": "兼容 Obsidian 笔记库",
+      "p2.desc": "直接打开已有文件夹即可使用，支持 [[双链]]、![[嵌入]]、^块引用 与 YAML 属性。霁月不读取、不修改、也不上传 .obsidian 目录。",
+      "p3.title": "原生性能，中文优先",
+      "p3.desc": "桌面端基于 Zed 编辑器的 GPUI 框架构建，单个独立可执行文件、无内置浏览器。全文索引按中文二元组建立，无需词典即可检索。",
+      "p4.title": "原子保存与零遥测",
+      "p4.desc": "先写临时文件并落盘，再替换旧文件；未保存内容自动保留恢复副本。无任何统计与崩溃上报，网络仅在你启用同步或 AI 时使用。",
+      "feat.kicker": "实拍界面",
+      "feat.title": "你需要的功能都在，且保持克制。",
+      "feat.desc": "从实时预览、公式图表、知识图谱到中文全文检索和本地版本对比，全部内置于原生应用之中。",
+      "tab.preview": "实时预览",
+      "tab.widgets": "公式与图表",
+      "tab.graph": "知识图谱",
+      "tab.search": "中文搜索",
+      "tab.history": "版本历史",
+      "cap.preview": "光标所在行显示 Markdown 源码，其余位置呈现渲染结果；表格、提示块、任务列表与属性栏随时可用，底部可切回源码或阅读模式。",
+      "cap.widgets": "不依赖内置浏览器，直接渲染行内与块级 LaTeX 公式、Mermaid 流程图 / 时序图以及带复制按钮的多语言代码块。",
+      "cap.graph": "由双链与标签构成的知识网络，支持按标签筛选、隐藏孤立笔记以及围绕鼠标指针平滑缩放。",
+      "cap.search": "后台线程增量索引，中文无需词典即可精准命中；支持短语引号、-排除、OR 以及 tag: / path: / file: / title: 过滤语法。",
+      "cap.history": "每次保存都会在 .jiyue/history 中留存快照，可随时查看行级差异并一键恢复；恢复前还会先把当前内容存为一个版本。",
+      "kbd.slash": "插入菜单",
+      "kbd.ai": "选区润色（可选）",
+      "kbd.graph": "知识图谱",
+      "kbd.search": "全文搜索",
+      "kbd.save": "立即保存快照",
+      "mob.kicker": "跨端体验",
+      "mob.title": "桌面写长文，手机随时记。",
+      "mob.desc": "Android 客户端基于 Flutter 构建，通过 jiyue-ffi 与桌面端共享核心逻辑和同一套配色。五种主题、随手记与待办以及阅读排版保持一致。",
+      "mob.l1": "<strong>扫码免手输配对</strong>：桌面设置页生成二维码，手机扫码即可导入 S3、AI 与 Memos 配置。",
+      "mob.l2": "<strong>自有存储同步</strong>：支持 S3 兼容存储桶（含远端版本历史）与 WebDAV 三方合并，冲突保留两份副本。",
+      "mob.l3": "<strong>提供纯净 FOSS 风味</strong>：除官方签名 APK 外，亦提供面向 F-Droid 与 Obtainium 的纯净构建版本。",
+      "dl.kicker": `下载 · ${rel.tag}`,
+      "dl.title": "选择你的平台。",
+      "dl.desc": "所有构建产物均由 GitHub Actions 自动编译并附带 SHA256SUMS 校验文件。",
+      "dl.detected": "当前系统",
+      "dl.winSub": "Windows 10 / 11 · 按用户安装，无需管理员权限，亦提供免安装便携版。",
+      "dl.portable": "x64 便携版",
+      "dl.macSub": "Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。",
+      "dl.linuxSub": "支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。",
+      "dl.andSub": "通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。",
+      "dl.apk": "正式版 .apk",
+      "dl.foss": "FOSS 版 .apk",
+      "dl.copy": "复制",
+      "dl.copied": "已复制",
+      "dl.note": "说明：桌面端安装包目前尚未购买代码签名证书，Windows SmartScreen 或 macOS 首次打开时可能会提示警告；WinGet 清单审核中。所有源码公开在 GitHub，可自行构建与校验。",
+      "bd.kicker": "路线图与边界",
+      "bd.title": "把一件事做好，也坦白不做什么。",
+      "bd.nextTitle": "接下来会做",
+      "bd.n1": "<strong>更多真实同步验证</strong>：扩展 S3 服务商覆盖，完成真实 WebDAV 服务器验证与同步后自动重载。",
+      "bd.n2": "<strong>macOS / Linux 桌面细节</strong>：完善自定义标题栏拖拽、边缘缩放与阴影，随包附带字体。",
+      "bd.n3": "<strong>安装包签名与直出 PDF</strong>：接入代码签名/公证证书，补齐不经浏览器的 PDF 导出。",
+      "bd.n4": "<strong>iOS 客户端评估</strong>：在现有 jiyue-ffi 核心之上继续推进全平台覆盖。",
+      "bd.noTitle": "明确不计划做",
+      "bd.x1": "<strong>插件系统</strong>：功能直接写进主程序，省掉折腾插件和版本兼容的麻烦。",
+      "bd.x2": "<strong>画布或白板</strong>：专注文字与结构化 Markdown。",
+      "bd.x3": "<strong>块级文档模型</strong>：笔记始终保持普通纯文本 .md 文件。",
+      "bd.x4": "<strong>数据库视图与实时多人协作</strong>：霁月是个人笔记应用，不是数据库或协同文档。",
+      "faq.title": "常见问题",
+      "faq.expandAll": "展开全部",
+      "faq.collapseAll": "收起全部",
+      "faq.q1": "可以直接打开我现有的 Obsidian 笔记库吗？",
+      "faq.a1": "可以，无需转换格式。直接选择你的笔记库文件夹即可，标准双链 <code>[[note]]</code>、嵌入 <code>![[embed]]</code>、块引用与 YAML 属性均可识别。霁月不会读取或修改 <code>.obsidian</code> 目录，也请避免同时在两个应用里编辑同一篇笔记或同时开启两套同步。",
+      "faq.q2": "霁月需要联网吗？会收集遥测数据吗？",
+      "faq.a2": "完全不需要。所有写作、搜索、图谱与本地历史都在离线状态下运行。没有遥测统计，也不会自动发送崩溃报告（崩溃日志仅保存在笔记库内的 <code>.jiyue/crash.log</code>）。网络仅在你主动开启 S3 / WebDAV 同步或 AI 助手时使用。",
+      "faq.q3": "删掉 .jiyue 文件夹会不会丢笔记？",
+      "faq.a3": "不会。你的笔记是文件夹里的普通 <code>.md</code> 文件。删除 <code>.jiyue</code> 只会清除本地版本历史、恢复副本、搜索索引和同步状态；删除的笔记则在 <code>.trash</code> 目录中，可随时恢复。",
+      "faq.q4": "同步与 AI 助手的密钥存在哪里？",
+      "faq.a4": "密钥保存在用户配置目录下的 <code>credentials.toml</code> 中（仅当前用户可读，不会写入笔记库、不会同步、也不会记入日志），亦支持通过 <code>env:NAME</code> 或 <code>cmd:COMMAND</code> 读取。AI 提问前会展示将发送的内容预览，排除的文件夹和标签永远不会发出。",
+      "faq.q5": "安装时提示“未知发布者”或无法直接打开怎么办？",
+      "faq.a5": "桌面端暂未购买代码签名证书。Windows 上如遇 SmartScreen 警告可选择“仍要运行”，macOS 上首次打开请在访达中右键点击应用并选择“打开”。如果你更倾向验证来源，所有源码与构建流水线均公开在 GitHub。",
+      "ft.hub": "初霁",
+      "ft.roadmap": "路线图",
+      "ft.sync": "同步文档",
+      "ft.ai": "AI 文档",
+      "ft.keys": "快捷键",
+      "ft.sec": "安全说明",
+      "cta.windows": `下载 Windows 版 · ${rel.tag}`,
+      "cta.macos": `下载 macOS 版 · ${rel.tag}`,
+      "cta.linux": `下载 Linux 版 · ${rel.tag}`,
+      "cta.android": `下载 Android 版 · ${rel.tag}`,
+    },
+    en: {
+      "nav.features": "Features",
+      "nav.mobile": "Mobile",
+      "nav.download": "Download",
+      "nav.faq": "FAQ",
+      "hero.pill": `${rel.tag} · Public Beta · 4 Platforms`,
+      "hero.title": "A quiet place for your Markdown notes.",
+      "hero.lead": "Local-first Markdown note-taking built natively with Rust + GPUI on desktop and a shared Rust core on Android. No account, no database—just plain .md files in your folder.",
+      "hero.ctaPrimary": `Download Jiyue ${rel.tag}`,
+      "hero.ctaSecondary": "All platforms",
+      "hero.meta1": "MIT OR Apache-2.0",
+      "hero.meta2": "No telemetry, works offline",
+      "hero.meta3": "Opens Obsidian vaults directly",
+      "hero.themeHint": "Try the five built-in themes in the top right: Ink · Paper · Moss · Graphite · Fog",
+      "ethos.quote": "“Open-hearted and clear, like a bright breeze and a moon after rain.”",
+      "ethos.origin": "Jiyue (霁月) means the moon appearing when rain clears. That is how we want a notes app to feel—quiet, clear, and out of your way.",
+      "p1.title": "Plain .md files",
+      "p1.desc": "No accounts, databases, or lock-in. History, indexes, and state live inside a hidden .jiyue folder; your notes stay readable anywhere.",
+      "p2.title": "Obsidian vault friendly",
+      "p2.desc": "Open an existing vault folder directly. [[Wikilinks]], ![[embeds]], ^block refs, and YAML properties work without touching .obsidian.",
+      "p3.title": "Native speed, CJK-ready",
+      "p3.desc": "Built on Zed's GPUI framework as a standalone binary with no bundled browser. Chinese full-text search uses character bigrams without a dictionary.",
+      "p4.title": "Atomic writes & zero telemetry",
+      "p4.desc": "Notes save to a temp file, fsync, then replace the old file, with recovery copies for unsaved edits. No analytics or crash reporting.",
+      "feat.kicker": "Screenshots",
+      "feat.title": "Everything you need, kept calm.",
+      "feat.desc": "Live preview, math and diagrams, knowledge graph, full-text search, and local version diffs—built straight into the native app.",
+      "tab.preview": "Live Preview",
+      "tab.widgets": "Math & Diagrams",
+      "tab.graph": "Graph View",
+      "tab.search": "Search",
+      "tab.history": "History",
+      "cap.preview": "Raw Markdown appears only on the active line while tables, callouts, checklists, and properties stay rendered. Switch between Source, Live Preview, and Read anytime.",
+      "cap.widgets": "Render inline and block LaTeX equations, Mermaid flowcharts/sequence diagrams, and copyable syntax-highlighted code blocks without a browser engine.",
+      "cap.graph": "Explore connections across wikilinks and tags with tag filtering, orphan toggling, and smooth cursor-centered zooming.",
+      "cap.search": "Incremental background indexing with phrase quotes, -exclusions, OR, and tag:/path:/file:/title: filters—built for Chinese and English alike.",
+      "cap.history": "Every save keeps a snapshot in .jiyue/history so you can diff and restore any earlier version safely.",
+      "kbd.slash": "Insert menu",
+      "kbd.ai": "Selection AI (optional)",
+      "kbd.graph": "Graph view",
+      "kbd.search": "Vault search",
+      "kbd.save": "Save snapshot",
+      "mob.kicker": "Cross-Platform",
+      "mob.title": "Write deep on desktop, capture anywhere.",
+      "mob.desc": "The Flutter Android app shares core logic via jiyue-ffi and uses the exact same design token system across all five themes.",
+      "mob.l1": "<strong>QR pairing</strong>: Generate a code in desktop settings to import S3, AI, and Memos setup on Android without retyping.",
+      "mob.l2": "<strong>Own your sync</strong>: Three-way merge over S3 (with remote version history) or WebDAV, preserving both copies on conflict.",
+      "mob.l3": "<strong>FOSS flavor included</strong>: Official signed APK plus a pure source-built flavor for F-Droid and Obtainium.",
+      "dl.kicker": `Download · ${rel.tag}`,
+      "dl.title": "Pick your platform.",
+      "dl.desc": "All artifacts are built by GitHub Actions and shipped with SHA256SUMS checksums.",
+      "dl.detected": "Detected",
+      "dl.winSub": "Windows 10 / 11 · Per-user installer with no admin rights required, plus portable zip.",
+      "dl.portable": "x64 Portable",
+      "dl.macSub": "Apple Silicon and Intel builds. Drag Jiyue.app into Applications.",
+      "dl.linuxSub": "x86_64 and ARM64 (glibc ≥ 2.35). Arch Linux users can install from AUR.",
+      "dl.andSub": "Universal APK (ARM64 / ARMv7 / x86_64) with built-in update checks and Obtainium support.",
+      "dl.apk": "Signed .apk",
+      "dl.foss": "FOSS .apk",
+      "dl.copy": "Copy",
+      "dl.copied": "Copied",
+      "dl.note": "Note: Desktop installers are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may warn on first launch; WinGet manifest is under review.",
+      "bd.kicker": "Roadmap & Scope",
+      "bd.title": "Do one thing well, and be clear about the rest.",
+      "bd.nextTitle": "Up next",
+      "bd.n1": "<strong>More real-world sync testing</strong>: Additional S3 providers, real WebDAV verification, and auto-reload after sync.",
+      "bd.n2": "<strong>macOS & Linux polish</strong>: Title-bar dragging, edge resizing, shadows, and bundled fonts.",
+      "bd.n3": "<strong>Signed installers & native PDF</strong>: Code-signing certificates and direct PDF export without a browser.",
+      "bd.n4": "<strong>iOS exploration</strong>: Evaluating an iOS client on top of jiyue-ffi.",
+      "bd.noTitle": "Not planned",
+      "bd.x1": "<strong>Plugin system</strong>: Features are built into the app itself.",
+      "bd.x2": "<strong>Canvas or whiteboard</strong>: Focused on structured Markdown writing.",
+      "bd.x3": "<strong>Block-based storage</strong>: Notes always remain plain .md files.",
+      "bd.x4": "<strong>Database views & real-time co-editing</strong>: Built for personal notes, not spreadsheets or live docs.",
+      "faq.title": "FAQ",
+      "faq.expandAll": "Expand all",
+      "faq.collapseAll": "Collapse all",
+      "faq.q1": "Can I open my existing Obsidian vault directly?",
+      "faq.a1": "Yes, with no conversion. Select your folder directly—<code>[[wikilinks]]</code>, <code>![[embeds]]</code>, block refs, and YAML frontmatter work out of the box. Jiyue never reads or edits <code>.obsidian</code>.",
+      "faq.q2": "Does Jiyue need the internet or send telemetry?",
+      "faq.a2": "No. Everything runs offline with zero telemetry and no automatic crash reporting (crash logs stay in <code>.jiyue/crash.log</code>). Network access happens only when you enable sync or AI.",
+      "faq.q3": "Will deleting .jiyue remove my notes?",
+      "faq.a3": "No. Your notes are ordinary <code>.md</code> files. Removing <code>.jiyue</code> clears only local history, recovery copies, search indexes, and sync state. Deleted notes go to <code>.trash</code>.",
+      "faq.q4": "Where are sync and AI credentials stored?",
+      "faq.a4": "In owner-only <code>credentials.toml</code> inside your user config directory (never inside the vault, never synced or logged), or loaded via <code>env:NAME</code> / <code>cmd:COMMAND</code>. AI shows a preview before sending.",
+      "faq.q5": "Why does the installer warn about an unknown publisher?",
+      "faq.a5": "Desktop installers are not code-signed yet. On Windows you can choose “Run anyway”, and on macOS right-click the app and choose “Open” on first launch.",
+      "ft.hub": "Chuji",
+      "ft.roadmap": "Roadmap",
+      "ft.sync": "Sync Docs",
+      "ft.ai": "AI Docs",
+      "ft.keys": "Shortcuts",
+      "ft.sec": "Security",
+      "cta.windows": `Download for Windows · ${rel.tag}`,
+      "cta.macos": `Download for macOS · ${rel.tag}`,
+      "cta.linux": `Download for Linux · ${rel.tag}`,
+      "cta.android": `Download for Android · ${rel.tag}`,
+    },
+  };
+
+  function detectPlatform() {
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("android")) return "android";
+    if (ua.includes("win")) return "windows";
+    if (ua.includes("mac")) return "macos";
+    if (ua.includes("linux")) return "linux";
+    return null;
+  }
+
+  const detected = detectPlatform();
+  const PLATFORM_HREFS: Record<string, string> = {
+    windows: rel.winX64Msi,
+    macos: rel.macArm64Dmg,
+    linux: rel.linuxDebX64 || rel.linuxAppImageX64 || rel.releaseUrl,
+    android: rel.androidApk,
+  };
+
+  const heroCta = document.getElementById("hero-primary-dl") as HTMLAnchorElement | null;
+  const faqAccordion = document.getElementById("faq-accordion");
+  const faqToggleBtn = document.getElementById("faq-toggle-all");
+
+  function updatePlatformCTA(lang: Lang) {
+    if (!heroCta) return;
+    const labelEl = heroCta.querySelector("span");
+    if (detected && PLATFORM_HREFS[detected]) {
+      heroCta.href = PLATFORM_HREFS[detected];
+      heroCta.target = "_blank";
+      heroCta.rel = "noopener";
+      if (labelEl) labelEl.textContent = I18N[lang][`cta.${detected}`];
+      const card = document.querySelector(`.dl-card[data-platform="${detected}"]`);
+      if (card) {
+        card.classList.add("is-detected");
+        const badge = card.querySelector<HTMLElement>(".dl-badge");
+        if (badge) badge.hidden = false;
+      }
+    } else if (labelEl) {
+      labelEl.textContent = I18N[lang]["hero.ctaPrimary"];
+    }
+  }
+
+  function updateFaqToggleLabel(lang: Lang) {
+    if (!faqAccordion || !faqToggleBtn) return;
+    const items = [...faqAccordion.querySelectorAll<HTMLDetailsElement>(":scope > details")];
+    const allOpen = items.every((d) => d.open);
+    faqToggleBtn.setAttribute("aria-expanded", String(allOpen));
+    faqToggleBtn.textContent = I18N[lang][allOpen ? "faq.collapseAll" : "faq.expandAll"];
+  }
+
+  const site = initChujiSite({
+    i18n: I18N,
+    themeStatusElId: "theme-status",
+    themeHintKey: "hero.themeHint",
+    onLangChange: (lang) => {
+      updateFaqToggleLabel(lang);
+      updatePlatformCTA(lang);
+    },
+  });
+
+  // Accessible Tabs
+  const tablist = document.querySelector<HTMLElement>(".tablist");
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+  function selectTab(targetTab: HTMLButtonElement, moveFocus = false) {
+    for (const tab of tabs) {
+      const selected = tab === targetTab;
+      tab.ariaSelected = String(selected);
+      tab.toggleAttribute("focusgroupstart", selected);
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    for (const panel of panels) {
+      const match = panel.getAttribute("aria-labelledby") === targetTab.id;
+      if (match) {
+        panel.hidden = false;
+        panel.tabIndex = 0;
+      } else {
+        (panel as unknown as { hidden: string }).hidden = "until-found";
+        panel.removeAttribute("tabindex");
+      }
+    }
+    targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (moveFocus) targetTab.focus();
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(tab);
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== -1) {
+        e.preventDefault();
+        selectTab(tabs[next], true);
+      }
+    });
+  }
+
+  for (const panel of panels) {
+    panel.addEventListener("beforematch", () => {
+      const id = panel.getAttribute("aria-labelledby");
+      const tab = id ? (document.getElementById(id) as HTMLButtonElement | null) : null;
+      if (tab) selectTab(tab);
+    });
+  }
+
+  if (tablist && !CSS.supports("animation-timeline", "scroll()")) {
+    const first = tablist.firstElementChild;
+    const last = tablist.lastElementChild;
+    if (first && last) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            tablist.classList.toggle(
+              target === first ? "more-start" : "more-end",
+              intersectionRatio < 1
+            );
+          }
+        },
+        { root: tablist, threshold: 1, rootMargin: "1px" }
+      );
+      observer.observe(first);
+      observer.observe(last);
+    }
+  }
+
+  faqToggleBtn?.addEventListener("click", () => {
+    if (!faqAccordion) return;
+    const items = [...faqAccordion.querySelectorAll<HTMLDetailsElement>(":scope > details")];
+    const expand = faqToggleBtn.getAttribute("aria-expanded") !== "true";
+    for (const d of items) d.open = expand;
+    updateFaqToggleLabel(site.getLang());
+  });
+
+  faqAccordion?.addEventListener(
+    "toggle",
+    (e) => {
+      if (e.target instanceof Element && e.target.matches("#faq-accordion > details")) {
+        updateFaqToggleLabel(site.getLang());
+      }
+    },
+    { capture: true }
+  );
+
+  if (tabs[0]) selectTab(tabs[0]);
+  updatePlatformCTA(site.getLang());
+  updateFaqToggleLabel(site.getLang());
+</script>

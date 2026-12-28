@@ -1,0 +1,591 @@
+---
+import BaseLayout from "@chuji/ui/layouts/BaseLayout.astro";
+
+const FALLBACK_JIYUE_VERSION = "0.5.6";
+
+async function fetchJiyueVersion(): Promise<string> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    const res = await fetch(
+      "https://api.github.com/repos/limitcool/jiyue/releases/latest",
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "chuji-hub-build",
+        },
+        signal: controller.signal,
+      }
+    );
+    clearTimeout(timer);
+    if (!res.ok) return FALLBACK_JIYUE_VERSION;
+    const data = await res.json();
+    const tag = typeof data?.tag_name === "string" ? data.tag_name : "";
+    return tag.replace(/^v/, "") || FALLBACK_JIYUE_VERSION;
+  } catch {
+    return FALLBACK_JIYUE_VERSION;
+  }
+}
+
+const jiyueVersion = await fetchJiyueVersion();
+
+const swatches = [
+  { id: "ink", zh: "墨", en: "Ink", descZh: "深沉夜色，冰蓝微光", descEn: "Deep night sky, crisp blue", bg: "#0F141E", fg: "#E2E8F1", ac: "#5AA9FF", bd: "#A0BEFF30" },
+  { id: "paper", zh: "纸", en: "Paper", descZh: "温润宣纸，松石青墨", descEn: "Warm rice paper, deep teal", bg: "#FAF8F3", fg: "#2B2823", ac: "#1B7566", bd: "#2B282328" },
+  { id: "moss", zh: "苔", en: "Moss", descZh: "幽深林苔，柔和青绿", descEn: "Quiet forest moss, soft sage", bg: "#141D19", fg: "#DFE7E1", ac: "#72CCA0", bd: "#D5F5E32A" },
+  { id: "graphite", zh: "石墨", en: "Graphite", descZh: "中性石墨，暖橘点缀", descEn: "Neutral graphite, warm coral", bg: "#19191C", fg: "#ECECEC", ac: "#FF7A59", bd: "#FFFFFF24" },
+  { id: "fog", zh: "雾", en: "Fog", descZh: "清朗晨雾，钴蓝强调", descEn: "Clear morning fog, cobalt", bg: "#FFFFFF", fg: "#172033", ac: "#2563EB", bd: "#1E326E24" },
+];
+---
+
+<BaseLayout
+  title="初霁 Chuji — 安静的原生桌面工具"
+  description="初霁（Chuji）汇集了几款基于 Rust 与 GPUI 构建的原生工具，界面共用同一套五色配色。不设账号，不做遥测。"
+  brandName="初霁"
+  brandEn="Chuji"
+  brandHref="#top"
+  favicon="/favicon.svg"
+  githubUrl="https://github.com/limitcool"
+  navItems={[
+    { label: "应用", href: "#apps", i18n: "nav.apps" },
+    { label: "取舍", href: "#ethos", i18n: "nav.ethos" },
+    { label: "配色", href: "#themes", i18n: "nav.themes" },
+  ]}
+  footerLinks={[
+    { label: "霁月 Jiyue", href: "https://jiyue.init.cool", external: true },
+    { label: "博客", href: "https://blog.init.cool", i18n: "ft.blog", external: true },
+    { label: "GitHub", href: "https://github.com/limitcool", external: true },
+  ]}
+  footerMeta="apps.init.cool"
+>
+  <section class="hub-hero">
+    <div class="container">
+      <div class="hub-hero-inner">
+        <span class="hub-kicker" data-i18n="hero.kicker">初霁 · Chuji</span>
+        <h1 data-i18n="hero.title">雨刚停，天初晴。<br />一些安静的原生工具。</h1>
+        <p class="hub-lead" data-i18n="hero.lead">
+          桌面端基于 Rust 与 GPUI 原生构建，共用同一套五色配色。不设账号，不做遥测。
+        </p>
+        <p class="hub-theme-hint" id="theme-status" aria-live="polite" data-i18n="hero.themeHint">
+          右上角五颗色点可切换整站配色（墨 / 纸 / 苔 / 石墨 / 雾）
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="apps.kicker">应用</span>
+        <h2 class="section-title" data-i18n="apps.title">做出来的几款工具。</h2>
+      </div>
+
+      <div class="app-grid">
+        <article class="app-card is-active">
+          <div class="app-top">
+            <img class="app-icon" src="/images/jiyue-logo.png" width="52" height="52" alt="霁月 Jiyue 图标" />
+            <div class="app-heading">
+              <h3>霁月 <span>Jiyue</span></h3>
+              <span class="status-pill is-beta" data-i18n="jiyue.status">公开测试 · v{jiyueVersion}</span>
+            </div>
+          </div>
+
+          <p class="app-desc" data-i18n="jiyue.desc">
+            本地优先的 Markdown 笔记应用，支持实时预览、中文二元组全文搜索、双链和知识图谱，可以直接打开 Obsidian 笔记库。Android 端共享同一套 Rust 核心。
+          </p>
+
+          <div class="app-tags">
+            <span>Windows</span>
+            <span>macOS</span>
+            <span>Linux</span>
+            <span>Android</span>
+            <span>Rust + GPUI</span>
+          </div>
+
+          <div class="app-actions">
+            <a class="btn-primary" href="https://jiyue.init.cool" target="_blank" rel="noopener" data-i18n="jiyue.visit">访问官网</a>
+            <a class="btn-secondary" href="https://github.com/limitcool/jiyue" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="app-card is-pending">
+          <div class="app-top">
+            <div class="app-icon-placeholder" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12h2" />
+                <path d="M9 7v10" />
+                <path d="M13 4v16" />
+                <path d="M17 9v6" />
+                <path d="M20 12h.01" />
+              </svg>
+            </div>
+            <div class="app-heading">
+              <h3>清籁 <span>Qinglai</span></h3>
+              <span class="status-pill is-wip" data-i18n="qinglai.status">筹备中</span>
+            </div>
+          </div>
+
+          <p class="app-desc" data-i18n="qinglai.desc">
+            另一款基于 Rust 与 GPUI 的桌面小工具，共用同样的配色体系，还在开发中。
+          </p>
+
+          <div class="app-tags">
+            <span data-i18n="qinglai.tag1">桌面端</span>
+            <span>Rust + GPUI</span>
+          </div>
+
+          <div class="app-actions">
+            <span class="pending-note" data-i18n="qinglai.note">暂未开放下载</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ethos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="ethos.kicker">取舍</span>
+        <h2 class="section-title" data-i18n="ethos.title">为什么这样写。</h2>
+      </div>
+
+      <div class="ethos-row">
+        <article class="ethos-item">
+          <h3 data-i18n="e1.title">原生启动</h3>
+          <p data-i18n="e1.desc">桌面端基于 Rust 与 GPUI 原生绘制，编译成独立可执行文件，不内置浏览器。</p>
+        </article>
+        <article class="ethos-item">
+          <h3 data-i18n="e2.title">本地文件</h3>
+          <p data-i18n="e2.desc">不需要登录账号，也没有私有云格式。笔记与配置都留在本地文件夹里，随时能读、能备份、能搬走。</p>
+        </article>
+        <article class="ethos-item">
+          <h3 data-i18n="e3.title">少一点打扰</h3>
+          <p data-i18n="e3.desc">不加遥测统计，不弹营销窗口，也不往主程序里塞用不到的功能。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="themes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="themes.kicker">配色</span>
+        <h2 class="section-title" data-i18n="themes.title">五套主题，各端一致。</h2>
+        <p class="section-desc" data-i18n="themes.desc">点下方任意色卡，整个页面会切到对应应用里的真实配色。</p>
+      </div>
+
+      <div class="swatch-grid">
+        {swatches.map((s) => (
+          <button
+            type="button"
+            class="swatch-card"
+            data-theme-choice={s.id}
+            aria-pressed="false"
+            style={`--card-bg:${s.bg};--card-fg:${s.fg};--card-ac:${s.ac};--card-bd:${s.bd};`}
+          >
+            <div class="swatch-sample">
+              <span class="swatch-accent"></span>
+              <span class="swatch-line"></span>
+              <span class="swatch-line short"></span>
+            </div>
+            <div class="swatch-meta">
+              <strong data-i18n={`th.${s.id}.name`}>{s.zh}</strong>
+              <span data-i18n={`th.${s.id}.desc`}>{s.descZh}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ jiyueVersion }}>
+  window.__JIYUE_VERSION__ = jiyueVersion;
+</script>
+
+<script>
+  import { initChujiSite } from "@chuji/ui/scripts/site.ts";
+
+  const v = (window as unknown as { __JIYUE_VERSION__?: string }).__JIYUE_VERSION__ || "0.5.6";
+
+  initChujiSite({
+    themeStatusElId: "theme-status",
+    themeHintKey: "hero.themeHint",
+    i18n: {
+      zh: {
+        "nav.apps": "应用",
+        "nav.ethos": "取舍",
+        "nav.themes": "配色",
+        "hero.kicker": "初霁 · Chuji",
+        "hero.title": "雨刚停，天初晴。<br />一些安静的原生工具。",
+        "hero.lead": "桌面端基于 Rust 与 GPUI 原生构建，共用同一套五色配色。不设账号，不做遥测。",
+        "hero.themeHint": "右上角五颗色点可切换整站配色（墨 / 纸 / 苔 / 石墨 / 雾）",
+        "apps.kicker": "应用",
+        "apps.title": "做出来的几款工具。",
+        "jiyue.status": `公开测试 · v${v}`,
+        "jiyue.desc": "本地优先的 Markdown 笔记应用，支持实时预览、中文二元组全文搜索、双链和知识图谱，可以直接打开 Obsidian 笔记库。Android 端共享同一套 Rust 核心。",
+        "jiyue.visit": "访问官网",
+        "qinglai.status": "筹备中",
+        "qinglai.desc": "另一款基于 Rust 与 GPUI 的桌面小工具，共用同样的配色体系，还在开发中。",
+        "qinglai.tag1": "桌面端",
+        "qinglai.note": "暂未开放下载",
+        "ethos.kicker": "取舍",
+        "ethos.title": "为什么这样写。",
+        "e1.title": "原生启动",
+        "e1.desc": "桌面端基于 Rust 与 GPUI 原生绘制，编译成独立可执行文件，不内置浏览器。",
+        "e2.title": "本地文件",
+        "e2.desc": "不需要登录账号，也没有私有云格式。笔记与配置都留在本地文件夹里，随时能读、能备份、能搬走。",
+        "e3.title": "少一点打扰",
+        "e3.desc": "不加遥测统计，不弹营销窗口，也不往主程序里塞用不到的功能。",
+        "themes.kicker": "配色",
+        "themes.title": "五套主题，各端一致。",
+        "themes.desc": "点下方任意色卡，整个页面会切到对应应用里的真实配色。",
+        "th.ink.name": "墨",
+        "th.ink.desc": "深沉夜色，冰蓝微光",
+        "th.paper.name": "纸",
+        "th.paper.desc": "温润宣纸，松石青墨",
+        "th.moss.name": "苔",
+        "th.moss.desc": "幽深林苔，柔和青绿",
+        "th.graphite.name": "石墨",
+        "th.graphite.desc": "中性石墨，暖橘点缀",
+        "th.fog.name": "雾",
+        "th.fog.desc": "清朗晨雾，钴蓝强调",
+        "ft.blog": "博客",
+      },
+      en: {
+        "nav.apps": "Apps",
+        "nav.ethos": "Approach",
+        "nav.themes": "Themes",
+        "hero.kicker": "Chuji",
+        "hero.title": "After the rain clears.<br />Quiet native tools.",
+        "hero.lead": "Built natively with Rust and GPUI on a shared five-theme palette. No accounts, no telemetry.",
+        "hero.themeHint": "Use the five dots in the top right to switch themes (Ink / Paper / Moss / Graphite / Fog)",
+        "apps.kicker": "Apps",
+        "apps.title": "What's here.",
+        "jiyue.status": `Public Beta · v${v}`,
+        "jiyue.desc": "Local-first Markdown notes with live preview, CJK bigram search, wikilinks, and knowledge graph. Opens Obsidian vaults directly; Android shares the Rust core.",
+        "jiyue.visit": "Visit site",
+        "qinglai.status": "Coming soon",
+        "qinglai.desc": "Another native desktop utility built with Rust and GPUI using the same palette. Still in development.",
+        "qinglai.tag1": "Desktop",
+        "qinglai.note": "Downloads not open yet",
+        "ethos.kicker": "Approach",
+        "ethos.title": "How they are built.",
+        "e1.title": "Native binaries",
+        "e1.desc": "Rendered natively with Rust and GPUI as standalone executables with no bundled browser.",
+        "e2.title": "Plain local files",
+        "e2.desc": "No forced sign-in or proprietary format. Notes and configs stay in your own folder, easy to read, back up, and move.",
+        "e3.title": "Out of your way",
+        "e3.desc": "No telemetry, no marketing popups, and no extra clutter piled onto the app.",
+        "themes.kicker": "Themes",
+        "themes.title": "Five themes, shared across apps.",
+        "themes.desc": "Click any swatch below to switch the page to the real palette used inside the apps.",
+        "th.ink.name": "Ink",
+        "th.ink.desc": "Deep night sky, crisp blue",
+        "th.paper.name": "Paper",
+        "th.paper.desc": "Warm rice paper, deep teal",
+        "th.moss.name": "Moss",
+        "th.moss.desc": "Quiet forest moss, soft sage",
+        "th.graphite.name": "Graphite",
+        "th.graphite.desc": "Neutral graphite, warm coral",
+        "th.fog.name": "Fog",
+        "th.fog.desc": "Clear morning fog, cobalt",
+        "ft.blog": "Blog",
+      },
+    },
+  });
+</script>
+
+<style>
+  .hub-hero {
+    position: relative;
+    padding-block: clamp(4.5rem, 10vw, 7.5rem) clamp(3.5rem, 7vw, 5.25rem);
+    overflow-x: clip;
+  }
+
+  .hub-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 30rem;
+    pointer-events: none;
+    background: radial-gradient(44rem 22rem at 50% -3rem, var(--accent-soft), transparent 72%);
+    opacity: 0.85;
+  }
+
+  .hub-hero-inner {
+    position: relative;
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hub-kicker {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hub-hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.85rem, 1.2rem + 3.2vw, 3.6rem);
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .hub-lead {
+    max-width: 36rem;
+    margin: 1.4rem auto 0;
+    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.125rem);
+    line-height: 1.7;
+    color: var(--fg-secondary);
+    text-wrap: balance;
+  }
+
+  .hub-theme-hint {
+    margin: 1.5rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--fg-muted);
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-xl);
+    transition: border-color 0.16s ease;
+  }
+
+  .app-card.is-active:hover {
+    border-color: var(--border-strong);
+  }
+
+  .app-card.is-pending {
+    background: var(--bg-panel);
+    border-style: dashed;
+  }
+
+  .app-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .app-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--border-default);
+    flex-shrink: 0;
+  }
+
+  .app-icon-placeholder {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--fg-muted);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    flex-shrink: 0;
+  }
+
+  .app-heading h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .app-heading h3 span {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    margin-inline-start: 0.3rem;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.12rem 0.55rem;
+    border-radius: var(--r-pill);
+  }
+
+  .status-pill.is-beta {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .status-pill.is-wip {
+    background: var(--bg-hover);
+    color: var(--fg-muted);
+    border: 1px solid var(--border-default);
+  }
+
+  .app-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.15rem;
+  }
+
+  .app-tags span {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--r-sm);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .pending-note {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    padding-block: 0.55rem;
+  }
+
+  .ethos-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .ethos-item {
+    padding: 1.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+  }
+
+  .ethos-item h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .ethos-item p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--fg-secondary);
+    line-height: 1.68;
+    text-wrap: pretty;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .swatch-card {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    padding: 0.85rem;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    border: 1px solid var(--card-bd);
+    border-radius: var(--r-lg);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+
+  .swatch-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .swatch-card[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .swatch-sample {
+    display: grid;
+    gap: 0.42rem;
+    padding: 0.65rem 0.7rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--card-bd);
+    margin-bottom: 0.85rem;
+  }
+
+  .swatch-accent {
+    width: 1.75rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--card-ac);
+  }
+
+  .swatch-line {
+    height: 0.3rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-fg) 26%, transparent);
+  }
+
+  .swatch-line.short {
+    width: 65%;
+  }
+
+  .swatch-meta strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .swatch-meta span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--card-fg) 70%, transparent);
+  }
+
+  @media (max-width: 900px) {
+    .app-grid,
+    .ethos-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .swatch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

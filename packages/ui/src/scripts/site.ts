@@ -1,0 +1,180 @@
+export type Lang = "zh" | "en";
+export type ThemeChoice = "ink" | "paper" | "moss" | "graphite" | "fog";
+
+export const LIGHT_THEMES = new Set<ThemeChoice>(["paper", "fog"]);
+export const THEME_CHOICES: ThemeChoice[] = [
+  "ink",
+  "paper",
+  "moss",
+  "graphite",
+  "fog",
+];
+
+export const THEME_NAMES: Record<ThemeChoice, Record<Lang, string>> = {
+  ink: { zh: "墨 (Ink)", en: "Ink" },
+  paper: { zh: "纸 (Paper)", en: "Paper" },
+  moss: { zh: "苔 (Moss)", en: "Moss" },
+  graphite: { zh: "石墨 (Graphite)", en: "Graphite" },
+  fog: { zh: "雾 (Fog)", en: "Fog" },
+};
+
+const STORAGE_THEME = "chuji-theme";
+const STORAGE_SCHEME = "chuji-color-scheme";
+
+export interface SiteOptions {
+  i18n: Record<Lang, Record<string, string>>;
+  themeStatusElId?: string;
+  themeHintKey?: string;
+  themePrefixKey?: string;
+  themeResetKey?: string;
+  onLangChange?: (lang: Lang) => void;
+}
+
+export function initChujiSite(opts: SiteOptions) {
+  const root = document.documentElement;
+  const metaScheme = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]'
+  );
+  const themeButtons = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]"),
+  ];
+  const langToggle = document.getElementById("lang-toggle");
+  const statusEl = opts.themeStatusElId
+    ? document.getElementById(opts.themeStatusElId)
+    : null;
+
+  let currentLang: Lang = root.lang === "en" ? "en" : "zh";
+
+  const systemPrefersDark = () =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const getEffectiveTheme = (): ThemeChoice => {
+    const raw = root.dataset.theme as ThemeChoice | undefined;
+    if (raw && THEME_CHOICES.includes(raw)) return raw;
+    return systemPrefersDark() ? "ink" : "paper";
+  };
+
+  function updateThemeUI() {
+    const explicit = root.dataset.theme as ThemeChoice | undefined;
+    const active = getEffectiveTheme();
+    for (const btn of themeButtons) {
+      const choice = btn.dataset.themeChoice as ThemeChoice;
+      const pressed = explicit ? choice === explicit : choice === active;
+      btn.setAttribute("aria-pressed", String(pressed));
+    }
+    if (statusEl) {
+      const dict = opts.i18n[currentLang];
+      if (explicit && THEME_NAMES[explicit]) {
+        const prefix = opts.themePrefixKey
+          ? dict[opts.themePrefixKey] || ""
+          : currentLang === "zh"
+            ? "当前预览主题："
+            : "Previewing theme: ";
+        const reset = opts.themeResetKey
+          ? dict[opts.themeResetKey] || ""
+          : currentLang === "zh"
+            ? "（再次点击回到跟随系统）"
+            : " (click again to follow system)";
+        statusEl.textContent = `${prefix}${THEME_NAMES[explicit][currentLang]}${reset}`;
+      } else if (opts.themeHintKey && dict[opts.themeHintKey]) {
+        statusEl.textContent = dict[opts.themeHintKey];
+      }
+    }
+  }
+
+  function applyTheme(choice?: ThemeChoice) {
+    if (!choice || root.dataset.theme === choice) {
+      delete root.dataset.theme;
+      if (metaScheme) metaScheme.content = "light dark";
+      try {
+        localStorage.removeItem(STORAGE_THEME);
+        localStorage.removeItem(STORAGE_SCHEME);
+      } catch {}
+    } else {
+      const scheme = LIGHT_THEMES.has(choice) ? "light" : "dark";
+      root.dataset.theme = choice;
+      if (metaScheme) metaScheme.content = scheme;
+      try {
+        localStorage.setItem(STORAGE_THEME, choice);
+        localStorage.setItem(STORAGE_SCHEME, scheme);
+      } catch {}
+    }
+    updateThemeUI();
+  }
+
+  for (const btn of themeButtons) {
+    btn.addEventListener("click", () =>
+      applyTheme(btn.dataset.themeChoice as ThemeChoice)
+    );
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key !== STORAGE_THEME && e.key !== STORAGE_SCHEME) return;
+    try {
+      const saved = localStorage.getItem(STORAGE_THEME) as ThemeChoice | null;
+      if (saved && THEME_CHOICES.includes(saved)) {
+        root.dataset.theme = saved;
+        if (metaScheme) {
+          metaScheme.content = LIGHT_THEMES.has(saved) ? "light" : "dark";
+        }
+      } else {
+        delete root.dataset.theme;
+        if (metaScheme) metaScheme.content = "light dark";
+      }
+    } catch {}
+    updateThemeUI();
+  });
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+      if (!root.dataset.theme) updateThemeUI();
+    });
+
+  function setLang(lang: Lang) {
+    currentLang = lang;
+    root.lang = lang === "en" ? "en" : "zh-CN";
+    if (langToggle) langToggle.textContent = lang === "en" ? "简" : "EN";
+    const dict = opts.i18n[lang];
+    for (const el of document.querySelectorAll<HTMLElement>("[data-i18n]")) {
+      const key = el.dataset.i18n;
+      if (!key || !(key in dict)) continue;
+      if (dict[key].includes("<")) {
+        el.innerHTML = dict[key];
+      } else {
+        el.textContent = dict[key];
+      }
+    }
+    opts.onLangChange?.(lang);
+    updateThemeUI();
+  }
+
+  langToggle?.addEventListener("click", () => {
+    setLang(currentLang === "zh" ? "en" : "zh");
+  });
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const dict = opts.i18n[currentLang];
+        const prev = btn.textContent;
+        btn.textContent = dict["dl.copied"] || (currentLang === "zh" ? "已复制" : "Copied");
+        setTimeout(() => {
+          btn.textContent = dict["dl.copy"] || prev;
+        }, 1600);
+      } catch {}
+    });
+  }
+
+  updateThemeUI();
+
+  return {
+    getLang: () => currentLang,
+    setLang,
+    applyTheme,
+    updateThemeUI,
+  };
+}
