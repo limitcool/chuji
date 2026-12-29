@@ -418,7 +418,7 @@ const rel = await getLatestRelease();
             <span data-i18n="bd.noTitle">不会加入的功能</span>
           </h3>
           <ul class="boundary-list">
-            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x1"><strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x1"><strong>插件系统</strong>：霁月是 Rust + GPUI 编译的原生程序，没有内置浏览器和脚本引擎；为了插件再塞一套运行时，会丢掉轻快的本意。实时预览、双链、图谱、公式、图表和同步都已内置，装上就能写；需要定制自动化时，直接用脚本或 Agent 读写 .md 文件就行。</span></li>
             <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x2"><strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。</span></li>
             <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。</span></li>
             <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x4"><strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。</span></li>
@@ -472,9 +472,16 @@ const rel = await getLatestRelease();
         </details>
 
         <details>
-          <summary data-i18n="faq.q5">安装时提示“未知发布者”或无法直接打开怎么办？</summary>
+          <summary data-i18n="faq.q5">会支持 MCP 吗？</summary>
           <div class="faq-body">
-            <p data-i18n="faq.a5">桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。</p>
+            <p data-i18n="faq.a5">以前做过，后来删掉了。霁月的笔记就是普通文件夹里的纯 <code>.md</code> 文件，外部 Agent 工具直接读写这些文件就够了，再包一层 MCP 只会多出配置和维护成本。如果是日常润色、总结或围绕笔记库提问，软件里已经内置了自带密钥的 AI 助手，打开就能用。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq.q6">安装时提示“未知发布者”或无法直接打开怎么办？</summary>
+          <div class="faq-body">
+            <p data-i18n="faq.a6">桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。</p>
           </div>
         </details>
       </div>
@@ -573,7 +580,7 @@ const rel = await getLatestRelease();
       "bd.n3": "<strong>签名安装包与 PDF 导出</strong>：逐步接入 Windows / macOS 代码签名，并提供不经浏览器的原生 PDF 导出。",
       "bd.n4": "<strong>iOS 客户端</strong>：基于同一套 Rust 核心评估后续 iOS 端支持。",
       "bd.noTitle": "不会加入的功能",
-      "bd.x1": "<strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。",
+      "bd.x1": "<strong>插件系统</strong>：霁月是 Rust + GPUI 编译的原生程序，没有内置浏览器和脚本引擎；为了插件再塞一套运行时，会丢掉轻快的本意。实时预览、双链、图谱、公式、图表和同步都已内置，装上就能写；需要定制自动化时，直接用脚本或 Agent 读写 .md 文件就行。",
       "bd.x2": "<strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。",
       "bd.x3": "<strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。",
       "bd.x4": "<strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。",
@@ -589,8 +596,10 @@ const rel = await getLatestRelease();
       "faq.a3": "不会。你的笔记是文件夹里的普通 <code>.md</code> 文件。删除 <code>.jiyue</code> 只会清除本地版本历史、恢复副本、搜索索引和同步状态；删除的笔记则在 <code>.trash</code> 目录中，可随时恢复。",
       "faq.q4": "同步与 AI 助手的密钥存在哪里？",
       "faq.a4": "密钥保存在用户配置目录下的 <code>credentials.toml</code> 中（仅当前用户可读，不会写入笔记库、不会同步、也不会记入日志），亦支持通过 <code>env:NAME</code> 或 <code>cmd:COMMAND</code> 读取。AI 提问前会展示将发送的内容预览，排除的文件夹和标签永远不会发出。",
-      "faq.q5": "安装时提示“未知发布者”或无法直接打开怎么办？",
-      "faq.a5": "桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。",
+      "faq.q5": "会支持 MCP 吗？",
+      "faq.a5": "以前做过，后来删掉了。霁月的笔记就是普通文件夹里的纯 <code>.md</code> 文件，外部 Agent 工具直接读写这些文件就够了，再包一层 MCP 只会多出配置和维护成本。如果是日常润色、总结或围绕笔记库提问，软件里已经内置了自带密钥的 AI 助手，打开就能用。",
+      "faq.q6": "安装时提示“未知发布者”或无法直接打开怎么办？",
+      "faq.a6": "桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。",
       "ft.hub": "初霁",
       "ft.roadmap": "路线图",
       "ft.sync": "同步文档",
@@ -672,7 +681,7 @@ const rel = await getLatestRelease();
       "bd.n3": "<strong>Signed installers & PDF export</strong>: Code-signed Windows and macOS releases, along with direct PDF export without a browser.",
       "bd.n4": "<strong>iOS app</strong>: Exploring an iOS client on top of the same Rust core.",
       "bd.noTitle": "What we leave out",
-      "bd.x1": "<strong>Plugin system</strong>: Plugins often slow startup and break across updates. Live preview, wikilinks, graph view, math, diagrams, and sync are built straight in so it works out of the box.",
+      "bd.x1": "<strong>Plugin system</strong>: Jiyue compiles to a native Rust + GPUI binary without a bundled browser or JS runtime. Adding a plugin engine would trade away its speed and simplicity. Live preview, wikilinks, graph view, math, diagrams, and sync are built in, and plain .md files work with any script or agent.",
       "bd.x2": "<strong>Canvas or whiteboard</strong>: Jiyue stays centered on Markdown writing, wikilinks, and daily notes instead of turning into a heavy visual tool.",
       "bd.x3": "<strong>Block-based storage</strong>: Proprietary block trees lock notes into one app. Plain .md files stay readable in any editor years from now.",
       "bd.x4": "<strong>Database query views</strong>: Spreadsheet-style queries turn note-taking into system maintenance. Folders, tags, wikilinks, and full-text search keep things lighter.",
@@ -688,8 +697,10 @@ const rel = await getLatestRelease();
       "faq.a3": "No. Your notes are ordinary <code>.md</code> files. Removing <code>.jiyue</code> clears only local history, recovery copies, search indexes, and sync state. Deleted notes go to <code>.trash</code>.",
       "faq.q4": "Where are sync and AI credentials stored?",
       "faq.a4": "In owner-only <code>credentials.toml</code> inside your user config directory (never inside the vault, never synced or logged), or loaded via <code>env:NAME</code> / <code>cmd:COMMAND</code>. AI shows a preview before sending.",
-      "faq.q5": "Why does the installer show a security prompt on first launch?",
-      "faq.a5": "Desktop installers are not code-signed yet. On Windows you can choose “Run anyway”, and on macOS right-click the app and choose “Open” on first launch.",
+      "faq.q5": "Will Jiyue support MCP?",
+      "faq.a5": "We built it before and removed it. Notes in Jiyue are plain <code>.md</code> files inside a regular folder, so external agents can read and edit them directly without an extra MCP layer to configure or maintain. For everyday writing, summaries, or vault questions, the built-in bring-your-own-key AI assistant is already there.",
+      "faq.q6": "Why does the installer show a security prompt on first launch?",
+      "faq.a6": "Desktop installers are not code-signed yet. On Windows you can choose “Run anyway”, and on macOS right-click the app and choose “Open” on first launch.",
       "ft.hub": "Chuji",
       "ft.roadmap": "Roadmap",
       "ft.sync": "Sync Docs",
