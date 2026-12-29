@@ -212,6 +212,37 @@ button {
 .theme-dot[data-swatch="graphite"] { --swatch: #2A2524; }
 .theme-dot[data-swatch="fog"] { --swatch: #DCE6F7; }
 
+.theme-sep {
+  width: 1px;
+  height: 0.9rem;
+  margin-inline: 0.15rem;
+  background: var(--border-default);
+}
+
+.theme-reset-btn {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-reset-btn:hover {
+  background: var(--bg-hover);
+  color: var(--fg-primary);
+}
+
+.theme-reset-btn[aria-pressed="true"] {
+  background: var(--bg-active);
+  color: var(--accent);
+}
+
 .tool-btn {
   display: inline-flex;
   align-items: center;
@@ -221,12 +252,19 @@ button {
   padding: 0.25rem 0.65rem;
   font-size: 0.8125rem;
   font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--fg-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--r-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.tool-btn svg {
+  flex-shrink: 0;
 }
 
 .tool-btn:hover {
@@ -235,41 +273,60 @@ button {
   border-color: var(--border-strong);
 }
 
+.tool-btn:active {
+  transform: translateY(1px);
+}
+
 /* Shared Buttons & Sections */
 .btn-primary,
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-block-size: 2.75rem;
-  padding: 0.55rem 1.25rem;
-  font-size: 0.9375rem;
+  gap: 0.45rem;
+  min-block-size: 2.7rem;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.92rem;
   font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   border-radius: var(--r-md);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.btn-primary svg,
+.btn-secondary svg {
+  flex-shrink: 0;
 }
 
 .btn-primary {
   background: var(--accent);
   color: var(--accent-on);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.16);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 12px -4px var(--accent-soft);
 }
 
 .btn-secondary {
   background: var(--bg-surface);
   color: var(--fg-primary);
   border-color: var(--border-default);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .btn-secondary:hover {
   background: var(--bg-elevated);
   border-color: var(--border-strong);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
 }
 
 .section {
@@ -355,12 +412,17 @@ button {
     padding: 0.2rem 0.5rem;
     font-size: 0.78rem;
   }
-  .theme-dot {
-    width: 1.32rem;
-    height: 1.32rem;
+  .theme-dot,
+  .theme-reset-btn {
+    width: 1.28rem;
+    height: 1.28rem;
   }
   .theme-dot::before {
-    width: 0.68rem;
-    height: 0.68rem;
+    width: 0.64rem;
+    height: 0.64rem;
+  }
+  .theme-sep {
+    height: 0.78rem;
+    margin-inline: 0.08rem;
   }
 }

@@ -24,9 +24,6 @@ const STORAGE_SCHEME = "chuji-color-scheme";
 export interface SiteOptions {
   i18n: Record<Lang, Record<string, string>>;
   themeStatusElId?: string;
-  themeHintKey?: string;
-  themePrefixKey?: string;
-  themeResetKey?: string;
   onLangChange?: (lang: Lang) => void;
 }
 
@@ -38,7 +35,9 @@ export function initChujiSite(opts: SiteOptions) {
   const themeButtons = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]"),
   ];
+  const resetBtn = document.querySelector<HTMLButtonElement>("[data-theme-reset]");
   const langToggle = document.getElementById("lang-toggle");
+  const langLabel = langToggle?.querySelector<HTMLElement>(".lang-label");
   const statusEl = opts.themeStatusElId
     ? document.getElementById(opts.themeStatusElId)
     : null;
@@ -62,22 +61,21 @@ export function initChujiSite(opts: SiteOptions) {
       const pressed = explicit ? choice === explicit : choice === active;
       btn.setAttribute("aria-pressed", String(pressed));
     }
+    if (resetBtn) {
+      resetBtn.setAttribute("aria-pressed", String(!explicit));
+      const label = currentLang === "zh" ? "跟随系统配色" : "Follow system theme";
+      resetBtn.title = label;
+      resetBtn.setAttribute("aria-label", label);
+    }
     if (statusEl) {
-      const dict = opts.i18n[currentLang];
       if (explicit && THEME_NAMES[explicit]) {
-        const prefix = opts.themePrefixKey
-          ? dict[opts.themePrefixKey] || ""
-          : currentLang === "zh"
-            ? "当前预览主题："
-            : "Previewing theme: ";
-        const reset = opts.themeResetKey
-          ? dict[opts.themeResetKey] || ""
-          : currentLang === "zh"
-            ? "（再次点击回到跟随系统）"
-            : " (click again to follow system)";
-        statusEl.textContent = `${prefix}${THEME_NAMES[explicit][currentLang]}${reset}`;
-      } else if (opts.themeHintKey && dict[opts.themeHintKey]) {
-        statusEl.textContent = dict[opts.themeHintKey];
+        statusEl.textContent =
+          currentLang === "zh"
+            ? `已切换至 ${THEME_NAMES[explicit].zh} 主题`
+            : `Theme switched to ${THEME_NAMES[explicit].en}`;
+      } else {
+        statusEl.textContent =
+          currentLang === "zh" ? "已跟随系统配色" : "Following system theme";
       }
     }
   }
@@ -108,6 +106,8 @@ export function initChujiSite(opts: SiteOptions) {
     );
   }
 
+  resetBtn?.addEventListener("click", () => applyTheme());
+
   window.addEventListener("storage", (e) => {
     if (e.key !== STORAGE_THEME && e.key !== STORAGE_SCHEME) return;
     try {
@@ -134,7 +134,12 @@ export function initChujiSite(opts: SiteOptions) {
   function setLang(lang: Lang) {
     currentLang = lang;
     root.lang = lang === "en" ? "en" : "zh-CN";
-    if (langToggle) langToggle.textContent = lang === "en" ? "简" : "EN";
+    const nextLabel = lang === "en" ? "简" : "EN";
+    if (langLabel) {
+      langLabel.textContent = nextLabel;
+    } else if (langToggle) {
+      langToggle.textContent = nextLabel;
+    }
     const dict = opts.i18n[lang];
     for (const el of document.querySelectorAll<HTMLElement>("[data-i18n]")) {
       const key = el.dataset.i18n;
@@ -160,10 +165,18 @@ export function initChujiSite(opts: SiteOptions) {
       try {
         await navigator.clipboard.writeText(text);
         const dict = opts.i18n[currentLang];
-        const prev = btn.textContent;
-        btn.textContent = dict["dl.copied"] || (currentLang === "zh" ? "已复制" : "Copied");
+        const label = btn.querySelector<HTMLElement>(".copy-label");
+        const copiedText =
+          dict["dl.copied"] || (currentLang === "zh" ? "已复制" : "Copied");
+        const copyText =
+          dict["dl.copy"] || (currentLang === "zh" ? "复制" : "Copy");
+        btn.classList.add("is-copied");
+        if (label) label.textContent = copiedText;
+        else btn.textContent = copiedText;
         setTimeout(() => {
-          btn.textContent = dict["dl.copy"] || prev;
+          btn.classList.remove("is-copied");
+          if (label) label.textContent = copyText;
+          else btn.textContent = copyText;
         }, 1600);
       } catch {}
     });

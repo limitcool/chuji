@@ -47,9 +47,19 @@ const rel = await getLatestRelease();
 
         <div class="hero-actions">
           <a class="btn-primary" id="hero-primary-dl" href="#download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M12 15V3" />
+            </svg>
             <span data-i18n="hero.ctaPrimary">下载霁月 {rel.tag}</span>
           </a>
-          <a class="btn-secondary" href="#download" data-i18n="hero.ctaSecondary">查看全部平台</a>
+          <a class="btn-secondary" href="#download">
+            <span data-i18n="hero.ctaSecondary">查看全部平台</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
         </div>
 
         <div class="hero-meta">
@@ -57,10 +67,6 @@ const rel = await getLatestRelease();
           <span data-i18n="hero.meta2">无遥测、离线可用</span>
           <span data-i18n="hero.meta3">直接打开 Obsidian 笔记库</span>
         </div>
-
-        <p class="hero-theme-note" id="theme-status" aria-live="polite" data-i18n="hero.themeHint">
-          右上角五颗色点可体验产品真实配色：墨 · 纸 · 苔 · 石墨 · 雾
-        </p>
       </div>
 
       <div class="hero-stage">
@@ -135,11 +141,26 @@ const rel = await getLatestRelease();
       <div class="showcase-tabs">
         <div class="tablist-wrap">
           <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="核心界面预览">
-            <button class="tab-btn" type="button" role="tab" id="tab-widgets" aria-selected="true" focusgroupstart data-i18n="tab.widgets">公式与图表</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-graph" aria-selected="false" data-i18n="tab.graph">知识图谱</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-search" aria-selected="false" data-i18n="tab.search">中文搜索</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-history" aria-selected="false" data-i18n="tab.history">版本历史</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-preview" aria-selected="false" data-i18n="tab.preview">实时预览</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-widgets" aria-selected="true" focusgroupstart>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l7 8-7 8h12" /></svg>
+              <span data-i18n="tab.widgets">公式与图表</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-graph" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+              <span data-i18n="tab.graph">知识图谱</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-search" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <span data-i18n="tab.search">中文搜索</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-history" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l3 2" /></svg>
+              <span data-i18n="tab.history">版本历史</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-preview" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg>
+              <span data-i18n="tab.preview">实时预览</span>
+            </button>
           </div>
         </div>
 
@@ -251,65 +272,115 @@ const rel = await getLatestRelease();
       <div class="dl-grid">
         <article class="dl-card" data-platform="windows">
           <div class="dl-top">
-            <h3 class="dl-title">Windows</h3>
+            <h3 class="dl-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5 10.5 2.3v8.4H2V3.5Zm9.7-1.4L22 .7v10h-10.3V2.1ZM2 11.9h8.5v8.4L2 19.1v-7.2Zm9.7 0H22v10l-10.3-1.4v-8.6Z" /></svg>
+              <span>Windows</span>
+            </h3>
             <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
           </div>
           <p class="dl-sub" data-i18n="dl.winSub">Windows 10 / 11 · 按用户安装，无需管理员权限，亦提供免安装便携版。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.winX64Msi} target="_blank" rel="noopener">x64 .msi</a>
-            <a class="dl-link" href={rel.winArm64Msi} target="_blank" rel="noopener">ARM64 .msi</a>
-            <a class="dl-link" href={rel.winX64Portable} target="_blank" rel="noopener" data-i18n="dl.portable">x64 便携版</a>
+            <a class="dl-link primary" href={rel.winX64Msi} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>x64 .msi</span>
+            </a>
+            <a class="dl-link" href={rel.winArm64Msi} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>ARM64 .msi</span>
+            </a>
+            <a class="dl-link" href={rel.winX64Portable} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.portable">x64 便携版</span>
+            </a>
           </div>
           <div class="cmd-row">
             <code>winget install limitcool.Jiyue</code>
-            <button class="copy-btn" type="button" data-copy="winget install limitcool.Jiyue" data-i18n="dl.copy">复制</button>
+            <button class="copy-btn" type="button" data-copy="winget install limitcool.Jiyue">
+              <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+              <span class="copy-label" data-i18n="dl.copy">复制</span>
+            </button>
           </div>
         </article>
 
         <article class="dl-card" data-platform="macos">
           <div class="dl-top">
-            <h3 class="dl-title">macOS</h3>
+            <h3 class="dl-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 1.43c0 1.14-.42 2.2-1.15 2.97-.77.82-2.01 1.46-3.1 1.37-.14-1.1.38-2.25 1.1-2.99.78-.8 2.08-1.4 3.15-1.35ZM20.5 17.1c-.46 1.07-.68 1.54-1.27 2.48-.83 1.3-2 2.92-3.46 2.93-1.29.01-1.63-.84-3.39-.83-1.76.01-2.13.85-3.43.84-1.45-.01-2.56-1.48-3.39-2.78-2.32-3.64-2.56-7.9-1.13-10.17.99-1.57 2.55-2.49 4.02-2.49 1.5 0 2.44.84 3.68.84 1.2 0 1.94-.84 3.67-.84 1.31 0 2.7.72 3.69 1.95-3.25 1.78-2.72 6.42.01 8.07Z" /></svg>
+              <span>macOS</span>
+            </h3>
             <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
           </div>
           <p class="dl-sub" data-i18n="dl.macSub">Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.macArm64Dmg} target="_blank" rel="noopener">Apple Silicon .dmg</a>
-            <a class="dl-link" href={rel.macX64Dmg} target="_blank" rel="noopener">Intel .dmg</a>
+            <a class="dl-link primary" href={rel.macArm64Dmg} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>Apple Silicon .dmg</span>
+            </a>
+            <a class="dl-link" href={rel.macX64Dmg} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>Intel .dmg</span>
+            </a>
           </div>
         </article>
 
         <article class="dl-card" data-platform="linux">
           <div class="dl-top">
-            <h3 class="dl-title">Linux</h3>
+            <h3 class="dl-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></svg>
+              <span>Linux</span>
+            </h3>
             <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
           </div>
           <p class="dl-sub" data-i18n="dl.linuxSub">支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。</p>
           <div class="dl-links">
             {rel.linuxDebX64 ? (
-              <a class="dl-link primary" href={rel.linuxDebX64} target="_blank" rel="noopener">x86_64 .deb</a>
+              <a class="dl-link primary" href={rel.linuxDebX64} target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+                <span>x86_64 .deb</span>
+              </a>
             ) : null}
             {rel.linuxAppImageX64 ? (
-              <a class={`dl-link ${rel.linuxDebX64 ? "" : "primary"}`} href={rel.linuxAppImageX64} target="_blank" rel="noopener">x86_64 .AppImage</a>
+              <a class={`dl-link ${rel.linuxDebX64 ? "" : "primary"}`} href={rel.linuxAppImageX64} target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+                <span>x86_64 .AppImage</span>
+              </a>
             ) : null}
             {!rel.linuxDebX64 && !rel.linuxAppImageX64 && (
-              <a class="dl-link primary" href={rel.releaseUrl} target="_blank" rel="noopener">.deb / AppImage</a>
+              <a class="dl-link primary" href={rel.releaseUrl} target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+                <span>.deb / AppImage</span>
+              </a>
             )}
           </div>
           <div class="cmd-row">
             <code>yay -S jiyue-bin</code>
-            <button class="copy-btn" type="button" data-copy="yay -S jiyue-bin" data-i18n="dl.copy">复制</button>
+            <button class="copy-btn" type="button" data-copy="yay -S jiyue-bin">
+              <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+              <span class="copy-label" data-i18n="dl.copy">复制</span>
+            </button>
           </div>
         </article>
 
         <article class="dl-card" data-platform="android">
           <div class="dl-top">
-            <h3 class="dl-title">Android</h3>
+            <h3 class="dl-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6Z" /><path d="M8 3 9.5 5.5" /><path d="M16 3l-1.5 2.5" /><circle cx="9.5" cy="11" r="0.6" fill="currentColor" /><circle cx="14.5" cy="11" r="0.6" fill="currentColor" /></svg>
+              <span>Android</span>
+            </h3>
             <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
           </div>
           <p class="dl-sub" data-i18n="dl.andSub">通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.androidApk} target="_blank" rel="noopener" data-i18n="dl.apk">正式版 .apk</a>
-            <a class="dl-link" href={rel.androidFossApk} target="_blank" rel="noopener" data-i18n="dl.foss">FOSS 版 .apk</a>
+            <a class="dl-link primary" href={rel.androidApk} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.apk">正式版 .apk</span>
+            </a>
+            <a class="dl-link" href={rel.androidFossApk} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.foss">FOSS 版 .apk</span>
+            </a>
           </div>
         </article>
       </div>
@@ -324,28 +395,34 @@ const rel = await getLatestRelease();
     <div class="container">
       <div class="section-header">
         <span class="section-kicker" data-i18n="bd.kicker">设计取舍</span>
-        <h2 class="section-title" data-i18n="bd.title">把力气花在写字和找回上。</h2>
+        <h2 class="section-title" data-i18n="bd.title">专注于写作和整理本身。</h2>
       </div>
 
       <div class="boundary-grid">
         <article class="boundary-card is-yes">
-          <h3 data-i18n="bd.nextTitle">后续规划</h3>
+          <h3>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4" /></svg>
+            <span data-i18n="bd.nextTitle">后续规划</span>
+          </h3>
           <ul class="boundary-list">
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n1"><strong>更稳的多端同步</strong>：支持更多 S3 服务商与 WebDAV 服务，并在同步更新后自动刷新当前打开的笔记。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n2"><strong>跨平台桌面体验</strong>：继续完善 macOS 与 Linux 的窗口交互细节，并随安装包内置字体，让不同系统排版一致。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n3"><strong>签名安装包与 PDF 导出</strong>：逐步接入 Windows / macOS 代码签名，并提供不经浏览器的原生 PDF 导出。</span></li>
-            <li><span class="mark" aria-hidden="true">→</span><span data-i18n="bd.n4"><strong>iOS 客户端</strong>：基于同一套 Rust 核心评估后续 iOS 端支持。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><span data-i18n="bd.n1"><strong>更稳的多端同步</strong>：支持更多 S3 服务商与 WebDAV 服务，并在同步更新后自动刷新当前打开的笔记。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><span data-i18n="bd.n2"><strong>跨平台桌面体验</strong>：继续完善 macOS 与 Linux 的窗口交互细节，并随安装包内置字体，让不同系统排版一致。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><span data-i18n="bd.n3"><strong>签名安装包与 PDF 导出</strong>：逐步接入 Windows / macOS 代码签名，并提供不经浏览器的原生 PDF 导出。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span><span data-i18n="bd.n4"><strong>iOS 客户端</strong>：基于同一套 Rust 核心评估后续 iOS 端支持。</span></li>
           </ul>
         </article>
 
         <article class="boundary-card is-no">
-          <h3 data-i18n="bd.noTitle">不会加入的功能</h3>
+          <h3>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12h8" /></svg>
+            <span data-i18n="bd.noTitle">不会加入的功能</span>
+          </h3>
           <ul class="boundary-list">
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x1"><strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x2"><strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x4"><strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。</span></li>
-            <li><span class="mark" aria-hidden="true">—</span><span data-i18n="bd.x5"><strong>实时多人协作</strong>：冲突合并只发生在你自己的多台设备之间，省掉账号和云端协同服务，离线写作才能简单可靠。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x1"><strong>插件系统</strong>：插件容易把启动拖慢，也会在版本升级时失效。实时预览、双链、图谱、公式、图表和同步都已直接内置，装上就能写。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x2"><strong>画布与白板</strong>：霁月只围绕 Markdown 长文、双链和日常记录展开，避免把编辑器变成复杂的设计工具。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x3"><strong>块级文档模型</strong>：私有块结构会把笔记锁在单个软件里。保持纯文本 .md 文件，换任何编辑器都能直接打开。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x4"><strong>数据库式查询视图</strong>：表格查询和字段关联容易让记笔记变成维护一套系统，用文件夹、标签、双链和全文搜索整理更轻省。</span></li>
+            <li><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><span data-i18n="bd.x5"><strong>实时多人协作</strong>：冲突合并只发生在你自己的多台设备之间，省掉账号和云端协同服务，离线写作才能简单可靠。</span></li>
           </ul>
         </article>
       </div>
@@ -359,7 +436,10 @@ const rel = await getLatestRelease();
           <span class="section-kicker">FAQ</span>
           <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
         </div>
-        <button class="tool-btn" id="faq-toggle-all" type="button" aria-expanded="false" data-i18n="faq.expandAll">展开全部</button>
+        <button class="tool-btn faq-toggle-btn" id="faq-toggle-all" type="button" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg>
+          <span class="faq-toggle-label" data-i18n="faq.expandAll">展开全部</span>
+        </button>
       </div>
 
       <div class="accordion" id="faq-accordion">
@@ -486,7 +566,7 @@ const rel = await getLatestRelease();
       "dl.copied": "已复制",
       "dl.note": "安装提示：Windows 与 macOS 安装包目前尚未签名，首次打开时系统可能弹出安全提示（Windows 可选“仍要运行”，macOS 请在访达中右键“打开”）。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。",
       "bd.kicker": "设计取舍",
-      "bd.title": "把力气花在写字和找回上。",
+      "bd.title": "专注于写作和整理本身。",
       "bd.nextTitle": "后续规划",
       "bd.n1": "<strong>更稳的多端同步</strong>：支持更多 S3 服务商与 WebDAV 服务，并在同步更新后自动刷新当前打开的笔记。",
       "bd.n2": "<strong>跨平台桌面体验</strong>：继续完善 macOS 与 Linux 的窗口交互细节，并随安装包内置字体，让不同系统排版一致。",
@@ -585,7 +665,7 @@ const rel = await getLatestRelease();
       "dl.copied": "Copied",
       "dl.note": "Note: Windows and macOS installers are not signed yet, so your OS may show a security prompt on first launch (Windows: “Run anyway”; macOS: right-click → “Open”). All releases include SHA256SUMS checksums and full source on GitHub.",
       "bd.kicker": "Design choices",
-      "bd.title": "Focused on writing and finding your notes.",
+      "bd.title": "Focused on writing and organizing notes.",
       "bd.nextTitle": "Planned",
       "bd.n1": "<strong>Broader sync support</strong>: Wider S3 provider coverage, improved WebDAV reliability, and automatic reload for open notes after sync.",
       "bd.n2": "<strong>Desktop consistency</strong>: Better window handling on macOS and Linux, plus bundled fonts so notes render consistently across systems.",
@@ -668,13 +748,15 @@ const rel = await getLatestRelease();
     const items = [...faqAccordion.querySelectorAll<HTMLDetailsElement>(":scope > details")];
     const allOpen = items.every((d) => d.open);
     faqToggleBtn.setAttribute("aria-expanded", String(allOpen));
-    faqToggleBtn.textContent = I18N[lang][allOpen ? "faq.collapseAll" : "faq.expandAll"];
+    const label = faqToggleBtn.querySelector<HTMLElement>(".faq-toggle-label");
+    const text = I18N[lang][allOpen ? "faq.collapseAll" : "faq.expandAll"];
+    if (label) label.textContent = text;
+    else faqToggleBtn.textContent = text;
   }
 
   const site = initChujiSite({
     i18n: I18N,
     themeStatusElId: "theme-status",
-    themeHintKey: "hero.themeHint",
     onLangChange: (lang) => {
       updateFaqToggleLabel(lang);
       updatePlatformCTA(lang);

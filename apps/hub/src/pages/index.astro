@@ -66,9 +66,6 @@ const swatches = [
         <p class="hub-lead" data-i18n="hero.lead">
           桌面端基于 Rust 与 GPUI 原生构建，共用同一套五色配色。不设账号，不做遥测。
         </p>
-        <p class="hub-theme-hint" id="theme-status" aria-live="polite" data-i18n="hero.themeHint">
-          右上角五颗色点可切换整站配色（墨 / 纸 / 苔 / 石墨 / 雾）
-        </p>
       </div>
     </div>
   </section>
@@ -103,7 +100,13 @@ const swatches = [
           </div>
 
           <div class="app-actions">
-            <a class="btn-primary" href="https://jiyue.init.cool" target="_blank" rel="noopener" data-i18n="jiyue.visit">访问官网</a>
+            <a class="btn-primary" href="https://jiyue.init.cool" target="_blank" rel="noopener">
+              <span data-i18n="jiyue.visit">访问官网</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
             <a class="btn-secondary" href="https://github.com/limitcool/jiyue" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
@@ -131,7 +134,7 @@ const swatches = [
           </div>
 
           <p class="app-desc" data-i18n="qinglai.desc">
-            另一款基于 Rust 与 GPUI 的桌面小工具，共用同样的配色体系，还在开发中。
+            另一款基于 Rust 与 GPUI 的桌面工具，共用同一套配色，仍在开发中。
           </p>
 
           <div class="app-tags">
@@ -140,7 +143,13 @@ const swatches = [
           </div>
 
           <div class="app-actions">
-            <span class="pending-note" data-i18n="qinglai.note">暂未开放下载</span>
+            <span class="pending-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              <span data-i18n="qinglai.note">暂未开放下载</span>
+            </span>
           </div>
         </article>
       </div>
@@ -156,14 +165,23 @@ const swatches = [
 
       <div class="ethos-row">
         <article class="ethos-item">
+          <div class="ethos-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+          </div>
           <h3 data-i18n="e1.title">原生启动</h3>
           <p data-i18n="e1.desc">桌面端基于 Rust 与 GPUI 原生绘制，编译成独立可执行文件，不内置浏览器。</p>
         </article>
         <article class="ethos-item">
+          <div class="ethos-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>
+          </div>
           <h3 data-i18n="e2.title">本地文件</h3>
           <p data-i18n="e2.desc">不需要登录账号，也没有私有云格式。笔记与配置都留在本地文件夹里，随时能读、能备份、能搬走。</p>
         </article>
         <article class="ethos-item">
+          <div class="ethos-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+          </div>
           <h3 data-i18n="e3.title">少一点打扰</h3>
           <p data-i18n="e3.desc">不加遥测统计，不弹营销窗口，也不往主程序里塞用不到的功能。</p>
         </article>
@@ -215,7 +233,6 @@ const swatches = [
 
   initChujiSite({
     themeStatusElId: "theme-status",
-    themeHintKey: "hero.themeHint",
     i18n: {
       zh: {
         "nav.apps": "应用",
@@ -231,7 +248,7 @@ const swatches = [
         "jiyue.desc": "本地优先的 Markdown 笔记应用，支持实时预览、中文二元组全文搜索、双链和知识图谱，可以直接打开 Obsidian 笔记库。Android 端共享同一套 Rust 核心。",
         "jiyue.visit": "访问官网",
         "qinglai.status": "筹备中",
-        "qinglai.desc": "另一款基于 Rust 与 GPUI 的桌面小工具，共用同样的配色体系，还在开发中。",
+        "qinglai.desc": "另一款基于 Rust 与 GPUI 的桌面工具，共用同一套配色，仍在开发中。",
         "qinglai.tag1": "桌面端",
         "qinglai.note": "暂未开放下载",
         "ethos.kicker": "取舍",
@@ -351,12 +368,6 @@ const swatches = [
     line-height: 1.7;
     color: var(--fg-secondary);
     text-wrap: balance;
-  }
-
-  .hub-theme-hint {
-    margin: 1.5rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--fg-muted);
   }
 
   .app-grid {
@@ -480,9 +491,23 @@ const swatches = [
   }
 
   .pending-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.875rem;
     color: var(--fg-muted);
     padding-block: 0.55rem;
+  }
+
+  .ethos-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--r-md);
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 0.85rem;
   }
 
   .ethos-row {
