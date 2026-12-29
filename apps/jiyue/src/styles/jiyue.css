@@ -510,18 +510,18 @@ kbd {
   background: var(--bg-hover);
 }
 
-.dl-link.primary {
+.dl-card.is-detected .dl-link.primary {
   background: var(--accent);
   color: var(--accent-on);
   border-color: transparent;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
-.dl-link.primary svg {
+.dl-card.is-detected .dl-link.primary svg {
   opacity: 0.95;
 }
 
-.dl-link.primary:hover {
+.dl-card.is-detected .dl-link.primary:hover {
   background: var(--accent-hover);
 }
 
