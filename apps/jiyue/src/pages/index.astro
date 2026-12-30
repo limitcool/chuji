@@ -4,6 +4,36 @@ import "../styles/jiyue.css";
 import { getLatestRelease } from "../lib/release";
 
 const rel = await getLatestRelease();
+const winHasPrimary = Boolean(
+  rel.winX64Msi || rel.winArm64Msi || rel.winX64Portable || rel.winArm64Portable
+);
+const macHasPrimary = Boolean(rel.macArm64Dmg || rel.macX64Dmg);
+const linuxHasPrimary = Boolean(
+  rel.linuxDebX64 || rel.linuxDebArm64 || rel.linuxAppImageX64
+);
+const androidHasPrimary = Boolean(rel.androidApk || rel.androidFossApk);
+const firstWinKey = rel.winX64Msi
+  ? "winX64Msi"
+  : rel.winArm64Msi
+    ? "winArm64Msi"
+    : rel.winX64Portable
+      ? "winX64Portable"
+      : rel.winArm64Portable
+        ? "winArm64Portable"
+        : "";
+const firstMacKey = rel.macArm64Dmg ? "macArm64Dmg" : rel.macX64Dmg ? "macX64Dmg" : "";
+const firstLinuxKey = rel.linuxDebX64
+  ? "linuxDebX64"
+  : rel.linuxDebArm64
+    ? "linuxDebArm64"
+    : rel.linuxAppImageX64
+      ? "linuxAppImageX64"
+      : "";
+const firstAndroidKey = rel.androidApk
+  ? "androidApk"
+  : rel.androidFossApk
+    ? "androidFossApk"
+    : "";
 ---
 
 <BaseLayout
@@ -280,17 +310,25 @@ const rel = await getLatestRelease();
           </div>
           <p class="dl-sub" data-i18n="dl.winSub">Windows 10 / 11 · 按用户安装，无需管理员权限，亦提供免安装便携版。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.winX64Msi} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstWinKey === "winX64Msi" ? "primary" : ""}`} data-asset="winX64Msi" href={rel.winX64Msi || rel.releaseUrl} hidden={!rel.winX64Msi} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span>x64 .msi</span>
             </a>
-            <a class="dl-link" href={rel.winArm64Msi} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstWinKey === "winArm64Msi" ? "primary" : ""}`} data-asset="winArm64Msi" href={rel.winArm64Msi || rel.releaseUrl} hidden={!rel.winArm64Msi} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span>ARM64 .msi</span>
             </a>
-            <a class="dl-link" href={rel.winX64Portable} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstWinKey === "winX64Portable" ? "primary" : ""}`} data-asset="winX64Portable" href={rel.winX64Portable || rel.releaseUrl} hidden={!rel.winX64Portable} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span data-i18n="dl.portable">x64 便携版</span>
+            </a>
+            <a class={`dl-link ${firstWinKey === "winArm64Portable" ? "primary" : ""}`} data-asset="winArm64Portable" href={rel.winArm64Portable || rel.releaseUrl} hidden={!rel.winArm64Portable} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.portableArm64">ARM64 便携版</span>
+            </a>
+            <a class={`dl-link ${winHasPrimary ? "" : "primary"}`} data-asset-fallback="windows" href={rel.releaseUrl} hidden={winHasPrimary} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.releasePage">GitHub Releases</span>
             </a>
           </div>
           <div class="cmd-row">
@@ -313,13 +351,17 @@ const rel = await getLatestRelease();
           </div>
           <p class="dl-sub" data-i18n="dl.macSub">Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.macArm64Dmg} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstMacKey === "macArm64Dmg" ? "primary" : ""}`} data-asset="macArm64Dmg" href={rel.macArm64Dmg || rel.releaseUrl} hidden={!rel.macArm64Dmg} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span>Apple Silicon .dmg</span>
             </a>
-            <a class="dl-link" href={rel.macX64Dmg} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstMacKey === "macX64Dmg" ? "primary" : ""}`} data-asset="macX64Dmg" href={rel.macX64Dmg || rel.releaseUrl} hidden={!rel.macX64Dmg} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span>Intel .dmg</span>
+            </a>
+            <a class={`dl-link ${macHasPrimary ? "" : "primary"}`} data-asset-fallback="macos" href={rel.releaseUrl} hidden={macHasPrimary} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.releasePage">GitHub Releases</span>
             </a>
           </div>
         </article>
@@ -334,24 +376,22 @@ const rel = await getLatestRelease();
           </div>
           <p class="dl-sub" data-i18n="dl.linuxSub">支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。</p>
           <div class="dl-links">
-            {rel.linuxDebX64 ? (
-              <a class="dl-link primary" href={rel.linuxDebX64} target="_blank" rel="noopener">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
-                <span>x86_64 .deb</span>
-              </a>
-            ) : null}
-            {rel.linuxAppImageX64 ? (
-              <a class={`dl-link ${rel.linuxDebX64 ? "" : "primary"}`} href={rel.linuxAppImageX64} target="_blank" rel="noopener">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
-                <span>x86_64 .AppImage</span>
-              </a>
-            ) : null}
-            {!rel.linuxDebX64 && !rel.linuxAppImageX64 && (
-              <a class="dl-link primary" href={rel.releaseUrl} target="_blank" rel="noopener">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
-                <span>.deb / AppImage</span>
-              </a>
-            )}
+            <a class={`dl-link ${firstLinuxKey === "linuxDebX64" ? "primary" : ""}`} data-asset="linuxDebX64" href={rel.linuxDebX64 || rel.releaseUrl} hidden={!rel.linuxDebX64} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>x86_64 .deb</span>
+            </a>
+            <a class={`dl-link ${firstLinuxKey === "linuxDebArm64" ? "primary" : ""}`} data-asset="linuxDebArm64" href={rel.linuxDebArm64 || rel.releaseUrl} hidden={!rel.linuxDebArm64} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>ARM64 .deb</span>
+            </a>
+            <a class={`dl-link ${firstLinuxKey === "linuxAppImageX64" ? "primary" : ""}`} data-asset="linuxAppImageX64" href={rel.linuxAppImageX64 || rel.releaseUrl} hidden={!rel.linuxAppImageX64} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span>x86_64 .AppImage</span>
+            </a>
+            <a class={`dl-link ${linuxHasPrimary ? "" : "primary"}`} data-asset-fallback="linux" href={rel.releaseUrl} hidden={linuxHasPrimary} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.releasePage">GitHub Releases</span>
+            </a>
           </div>
           <div class="cmd-row">
             <code>yay -S jiyue-bin</code>
@@ -373,13 +413,17 @@ const rel = await getLatestRelease();
           </div>
           <p class="dl-sub" data-i18n="dl.andSub">通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。</p>
           <div class="dl-links">
-            <a class="dl-link primary" href={rel.androidApk} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstAndroidKey === "androidApk" ? "primary" : ""}`} data-asset="androidApk" href={rel.androidApk || rel.releaseUrl} hidden={!rel.androidApk} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span data-i18n="dl.apk">正式版 .apk</span>
             </a>
-            <a class="dl-link" href={rel.androidFossApk} target="_blank" rel="noopener">
+            <a class={`dl-link ${firstAndroidKey === "androidFossApk" ? "primary" : ""}`} data-asset="androidFossApk" href={rel.androidFossApk || rel.releaseUrl} hidden={!rel.androidFossApk} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span data-i18n="dl.foss">FOSS 版 .apk</span>
+            </a>
+            <a class={`dl-link ${androidHasPrimary ? "" : "primary"}`} data-asset-fallback="android" href={rel.releaseUrl} hidden={androidHasPrimary} target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+              <span data-i18n="dl.releasePage">GitHub Releases</span>
             </a>
           </div>
         </article>
@@ -496,18 +540,37 @@ const rel = await getLatestRelease();
 <script>
   import { initChujiSite, type Lang } from "@chuji/ui/scripts/site.ts";
 
+  type AssetKey =
+    | "winX64Msi"
+    | "winArm64Msi"
+    | "winX64Portable"
+    | "winArm64Portable"
+    | "macArm64Dmg"
+    | "macX64Dmg"
+    | "linuxDebX64"
+    | "linuxDebArm64"
+    | "linuxAppImageX64"
+    | "androidApk"
+    | "androidFossApk";
+
   interface RelData {
     version: string;
     tag: string;
     releaseUrl: string;
-    winX64Msi: string;
-    macArm64Dmg: string;
+    winX64Msi?: string;
+    winArm64Msi?: string;
+    winX64Portable?: string;
+    winArm64Portable?: string;
+    macArm64Dmg?: string;
+    macX64Dmg?: string;
     linuxDebX64?: string;
+    linuxDebArm64?: string;
     linuxAppImageX64?: string;
-    androidApk: string;
+    androidApk?: string;
+    androidFossApk?: string;
   }
 
-  const rel = (window as unknown as { __JIYUE_REL__: RelData }).__JIYUE_REL__;
+  let rel = (window as unknown as { __JIYUE_REL__: RelData }).__JIYUE_REL__;
 
   const I18N: Record<Lang, Record<string, string>> = {
     zh: {
@@ -564,6 +627,8 @@ const rel = await getLatestRelease();
       "dl.detected": "当前系统",
       "dl.winSub": "Windows 10 / 11 · 按用户安装，无需管理员权限，亦提供免安装便携版。",
       "dl.portable": "x64 便携版",
+      "dl.portableArm64": "ARM64 便携版",
+      "dl.releasePage": "GitHub Releases",
       "dl.macSub": "Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。",
       "dl.linuxSub": "支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。",
       "dl.andSub": "通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。",
@@ -665,6 +730,8 @@ const rel = await getLatestRelease();
       "dl.detected": "Detected",
       "dl.winSub": "Windows 10 / 11 · Per-user installer with no admin rights required, plus portable zip.",
       "dl.portable": "x64 Portable",
+      "dl.portableArm64": "ARM64 Portable",
+      "dl.releasePage": "GitHub Releases",
       "dl.macSub": "Apple Silicon and Intel builds. Drag Jiyue.app into Applications.",
       "dl.linuxSub": "x86_64 and ARM64 (glibc ≥ 2.35). Arch Linux users can install from AUR.",
       "dl.andSub": "Universal APK (ARM64 / ARMv7 / x86_64) with built-in update checks and Obtainium support.",
@@ -723,14 +790,30 @@ const rel = await getLatestRelease();
     return null;
   }
 
-  const detected = detectPlatform();
-  const PLATFORM_HREFS: Record<string, string> = {
-    windows: rel.winX64Msi,
-    macos: rel.macArm64Dmg,
-    linux: rel.linuxDebX64 || rel.linuxAppImageX64 || rel.releaseUrl,
-    android: rel.androidApk,
+  const PLATFORM_ASSETS: Record<string, AssetKey[]> = {
+    windows: ["winX64Msi", "winArm64Msi", "winX64Portable", "winArm64Portable"],
+    macos: ["macArm64Dmg", "macX64Dmg"],
+    linux: ["linuxDebX64", "linuxDebArm64", "linuxAppImageX64"],
+    android: ["androidApk", "androidFossApk"],
   };
 
+  function getPlatformHref(platform: string, data: RelData): string {
+    if (platform === "windows") {
+      return data.winX64Msi || data.winArm64Msi || data.winX64Portable || data.winArm64Portable || data.releaseUrl;
+    }
+    if (platform === "macos") {
+      return data.macArm64Dmg || data.macX64Dmg || data.releaseUrl;
+    }
+    if (platform === "linux") {
+      return data.linuxDebX64 || data.linuxDebArm64 || data.linuxAppImageX64 || data.releaseUrl;
+    }
+    if (platform === "android") {
+      return data.androidApk || data.androidFossApk || data.releaseUrl;
+    }
+    return data.releaseUrl;
+  }
+
+  const detected = detectPlatform();
   const heroCta = document.getElementById("hero-primary-dl") as HTMLAnchorElement | null;
   const faqAccordion = document.getElementById("faq-accordion");
   const faqToggleBtn = document.getElementById("faq-toggle-all");
@@ -738,8 +821,9 @@ const rel = await getLatestRelease();
   function updatePlatformCTA(lang: Lang) {
     if (!heroCta) return;
     const labelEl = heroCta.querySelector("span");
-    if (detected && PLATFORM_HREFS[detected]) {
-      heroCta.href = PLATFORM_HREFS[detected];
+    const targetHref = detected ? getPlatformHref(detected, rel) : "";
+    if (detected && targetHref) {
+      heroCta.href = targetHref;
       heroCta.target = "_blank";
       heroCta.rel = "noopener";
       if (labelEl) labelEl.textContent = I18N[lang][`cta.${detected}`];
@@ -752,6 +836,56 @@ const rel = await getLatestRelease();
     } else if (labelEl) {
       labelEl.textContent = I18N[lang]["hero.ctaPrimary"];
     }
+  }
+
+  function applyRelease(next: RelData, lang: Lang) {
+    rel = next;
+    const releasePill = document.querySelector<HTMLAnchorElement>(".release-pill");
+    if (releasePill && next.releaseUrl) releasePill.href = next.releaseUrl;
+
+    for (const [platform, keys] of Object.entries(PLATFORM_ASSETS)) {
+      let hasPrimary = false;
+      for (const key of keys) {
+        const el = document.querySelector<HTMLAnchorElement>(`[data-asset="${key}"]`);
+        if (!el) continue;
+        const url = next[key];
+        el.hidden = !url;
+        el.href = url || next.releaseUrl;
+        const isFirst = Boolean(url) && !hasPrimary;
+        el.classList.toggle("primary", isFirst);
+        if (isFirst) hasPrimary = true;
+      }
+      const fallback = document.querySelector<HTMLAnchorElement>(
+        `[data-asset-fallback="${platform}"]`
+      );
+      if (fallback) {
+        fallback.hidden = hasPrimary;
+        fallback.href = next.releaseUrl;
+        fallback.classList.toggle("primary", !hasPrimary);
+      }
+    }
+
+    I18N.zh["hero.pill"] = `${next.tag} · 公开测试版 · 四端覆盖`;
+    I18N.zh["hero.ctaPrimary"] = `下载霁月 ${next.tag}`;
+    I18N.zh["dl.kicker"] = `下载 · ${next.tag}`;
+    I18N.zh["cta.windows"] = `下载 Windows 版 · ${next.tag}`;
+    I18N.zh["cta.macos"] = `下载 macOS 版 · ${next.tag}`;
+    I18N.zh["cta.linux"] = `下载 Linux 版 · ${next.tag}`;
+    I18N.zh["cta.android"] = `下载 Android 版 · ${next.tag}`;
+
+    I18N.en["hero.pill"] = `${next.tag} · Public Beta · 4 Platforms`;
+    I18N.en["hero.ctaPrimary"] = `Download Jiyue ${next.tag}`;
+    I18N.en["dl.kicker"] = `Download · ${next.tag}`;
+    I18N.en["cta.windows"] = `Download for Windows · ${next.tag}`;
+    I18N.en["cta.macos"] = `Download for macOS · ${next.tag}`;
+    I18N.en["cta.linux"] = `Download for Linux · ${next.tag}`;
+    I18N.en["cta.android"] = `Download for Android · ${next.tag}`;
+
+    const pillText = document.querySelector<HTMLElement>('[data-i18n="hero.pill"]');
+    if (pillText) pillText.textContent = I18N[lang]["hero.pill"];
+    const dlKicker = document.querySelector<HTMLElement>('[data-i18n="dl.kicker"]');
+    if (dlKicker) dlKicker.textContent = I18N[lang]["dl.kicker"];
+    updatePlatformCTA(lang);
   }
 
   function updateFaqToggleLabel(lang: Lang) {
@@ -865,4 +999,14 @@ const rel = await getLatestRelease();
   if (tabs[0]) selectTab(tabs[0]);
   updatePlatformCTA(site.getLang());
   updateFaqToggleLabel(site.getLang());
+
+  // 同源边缘接口静默刷新最新版本与下载直链（零额外重建依赖）
+  fetch("/api/release")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: RelData | null) => {
+      if (!data?.tag || !data?.version || !data?.releaseUrl) return;
+      if (JSON.stringify(data) === JSON.stringify(rel)) return;
+      applyRelease(data, site.getLang());
+    })
+    .catch(() => {});
 </script>

@@ -46,5 +46,5 @@ jobs:
             echo "Cloudflare Pages secrets not set; skipping automatic deploy."
             exit 0
           fi
-          pnpm dlx wrangler pages deploy apps/hub/dist --project-name=chuji-hub --branch=main
-          pnpm dlx wrangler pages deploy apps/jiyue/dist --project-name=chuji-jiyue --branch=main
+          (cd apps/hub && pnpm dlx wrangler pages deploy dist --project-name=chuji-hub --branch=main)
+          (cd apps/jiyue && pnpm dlx wrangler pages deploy dist --project-name=chuji-jiyue --branch=main)

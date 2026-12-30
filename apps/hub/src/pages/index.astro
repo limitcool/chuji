@@ -1,33 +1,9 @@
 ---
 import BaseLayout from "@chuji/ui/layouts/BaseLayout.astro";
+import { getLatestRelease } from "@chuji/ui/lib/release.ts";
 
-const FALLBACK_JIYUE_VERSION = "0.5.6";
-
-async function fetchJiyueVersion(): Promise<string> {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    const res = await fetch(
-      "https://api.github.com/repos/limitcool/jiyue/releases/latest",
-      {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "User-Agent": "chuji-hub-build",
-        },
-        signal: controller.signal,
-      }
-    );
-    clearTimeout(timer);
-    if (!res.ok) return FALLBACK_JIYUE_VERSION;
-    const data = await res.json();
-    const tag = typeof data?.tag_name === "string" ? data.tag_name : "";
-    return tag.replace(/^v/, "") || FALLBACK_JIYUE_VERSION;
-  } catch {
-    return FALLBACK_JIYUE_VERSION;
-  }
-}
-
-const jiyueVersion = await fetchJiyueVersion();
+const jiyueRel = await getLatestRelease();
+const jiyueVersion = jiyueRel.version;
 
 const swatches = [
   { id: "ink", zh: "墨", en: "Ink", descZh: "深沉夜色，冰蓝微光", descEn: "Deep night sky, crisp blue", bg: "#0F141E", fg: "#E2E8F1", ac: "#5AA9FF", bd: "#A0BEFF30" },
@@ -229,11 +205,9 @@ const swatches = [
 <script>
   import { initChujiSite } from "@chuji/ui/scripts/site.ts";
 
-  const v = (window as unknown as { __JIYUE_VERSION__?: string }).__JIYUE_VERSION__ || "0.5.6";
+  let v = (window as unknown as { __JIYUE_VERSION__?: string }).__JIYUE_VERSION__ || "0.6.3";
 
-  initChujiSite({
-    themeStatusElId: "theme-status",
-    i18n: {
+  const i18n = {
       zh: {
         "nav.apps": "应用",
         "nav.ethos": "取舍",
@@ -314,8 +288,25 @@ const swatches = [
         "th.fog.desc": "Clear morning fog, cobalt",
         "ft.blog": "Blog",
       },
-    },
+  };
+
+  const site = initChujiSite({
+    themeStatusElId: "theme-status",
+    i18n,
   });
+
+  // 同源边缘接口静默刷新最新版本（零额外重建依赖）
+  fetch("/api/release")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { version?: string } | null) => {
+      if (!data?.version || data.version === v) return;
+      v = data.version;
+      i18n.zh["jiyue.status"] = `公开测试 · v${v}`;
+      i18n.en["jiyue.status"] = `Public Beta · v${v}`;
+      const badge = document.querySelector<HTMLElement>('[data-i18n="jiyue.status"]');
+      if (badge) badge.textContent = i18n[site.getLang()]["jiyue.status"];
+    })
+    .catch(() => {});
 </script>
 
 <style>
