@@ -349,7 +349,7 @@ const firstAndroidKey = rel.androidApk
             </h3>
             <span class="dl-badge" hidden data-i18n="dl.detected">当前系统</span>
           </div>
-          <p class="dl-sub" data-i18n="dl.macSub">Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。</p>
+          <p class="dl-sub" data-i18n="dl.macSub">Apple 芯片与 Intel 通用支持，拖入“应用程序”后先推出磁盘映像。</p>
           <div class="dl-links">
             <a class={`dl-link ${firstMacKey === "macArm64Dmg" ? "primary" : ""}`} data-asset="macArm64Dmg" href={rel.macArm64Dmg || rel.releaseUrl} hidden={!rel.macArm64Dmg} target="_blank" rel="noopener">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
@@ -363,6 +363,14 @@ const firstAndroidKey = rel.androidApk
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
               <span data-i18n="dl.releasePage">GitHub Releases</span>
             </a>
+          </div>
+          <div class="cmd-row">
+            <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code>
+            <button class="copy-btn" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Jiyue.app">
+              <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+              <span class="copy-label" data-i18n="dl.copy">复制</span>
+            </button>
           </div>
         </article>
 
@@ -430,7 +438,7 @@ const firstAndroidKey = rel.androidApk
       </div>
 
       <p class="dl-note" data-i18n="dl.note">
-        安装提示：Windows 与 macOS 安装包目前尚未签名，首次打开时系统可能弹出安全提示（Windows 可选“仍要运行”，macOS 请在访达中右键“打开”）。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。
+        安装提示：Windows 与 macOS 安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选“仍要运行”；macOS 请将 <code>Jiyue.app</code> 拖入“应用程序”并<strong>推出磁盘映像</strong>，如提示“已损坏，无法打开”，在终端执行 <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code>（Apple 芯片如仍异常再执行 <code>codesign --force --deep --sign - /Applications/Jiyue.app</code>）后再从“应用程序”打开。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。
       </p>
     </div>
   </section>
@@ -523,9 +531,9 @@ const firstAndroidKey = rel.androidApk
         </details>
 
         <details>
-          <summary data-i18n="faq.q6">安装时提示“未知发布者”或无法直接打开怎么办？</summary>
+          <summary data-i18n="faq.q6">安装时提示“未知发布者”或“已损坏，无法打开”怎么办？</summary>
           <div class="faq-body">
-            <p data-i18n="faq.a6">桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。</p>
+            <p data-i18n="faq.a6">桌面端安装包目前尚未购买代码签名证书。Windows 如弹出 SmartScreen 提示可选择“仍要运行”；macOS 请先将 <code>Jiyue.app</code> 拖入“应用程序”并<strong>推出磁盘映像</strong>，再在终端执行 <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code>（如 Apple 芯片仍提示签名异常，补执行 <code>codesign --force --deep --sign - /Applications/Jiyue.app</code>），之后从“应用程序”打开即可。所有构建源码与哈希校验文件均公开在 GitHub。</p>
           </div>
         </details>
       </div>
@@ -629,14 +637,14 @@ const firstAndroidKey = rel.androidApk
       "dl.portable": "x64 便携版",
       "dl.portableArm64": "ARM64 便携版",
       "dl.releasePage": "GitHub Releases",
-      "dl.macSub": "Apple 芯片与 Intel 通用支持，下载 .dmg 后拖入“应用程序”。",
+      "dl.macSub": "Apple 芯片与 Intel 通用支持，拖入“应用程序”后先推出磁盘映像。",
       "dl.linuxSub": "支持 x86_64 与 ARM64（glibc ≥ 2.35），Arch Linux 可直接从 AUR 安装。",
       "dl.andSub": "通用安装包（ARM64 / ARMv7 / x86_64），内置更新检查，亦支持 Obtainium 订阅。",
       "dl.apk": "正式版 .apk",
       "dl.foss": "FOSS 版 .apk",
       "dl.copy": "复制",
       "dl.copied": "已复制",
-      "dl.note": "安装提示：Windows 与 macOS 安装包目前尚未签名，首次打开时系统可能弹出安全提示（Windows 可选“仍要运行”，macOS 请在访达中右键“打开”）。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。",
+      "dl.note": "安装提示：Windows 与 macOS 安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选“仍要运行”；macOS 请将 <code>Jiyue.app</code> 拖入“应用程序”并<strong>推出磁盘映像</strong>，如提示“已损坏，无法打开”，在终端执行 <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code>（Apple 芯片如仍异常再执行 <code>codesign --force --deep --sign - /Applications/Jiyue.app</code>）后再从“应用程序”打开。全部构建产物附带 SHA256SUMS 校验文件，源码公开在 GitHub。",
       "bd.kicker": "设计取舍",
       "bd.title": "专注于写作和整理本身。",
       "bd.nextTitle": "后续规划",
@@ -663,8 +671,8 @@ const firstAndroidKey = rel.androidApk
       "faq.a4": "密钥保存在用户配置目录下的 <code>credentials.toml</code> 中（仅当前用户可读，不会写入笔记库、不会同步、也不会记入日志），亦支持通过 <code>env:NAME</code> 或 <code>cmd:COMMAND</code> 读取。AI 提问前会展示将发送的内容预览，排除的文件夹和标签永远不会发出。",
       "faq.q5": "会支持 MCP 吗？",
       "faq.a5": "早期版本提供过 MCP，现已移除。笔记本身就是普通 <code>.md</code> 文件，外部 Agent 直接读写文件夹即可，无需额外协议层；日常润色与问答则由内置 AI 助手（自带密钥）承担。",
-      "faq.q6": "安装时提示“未知发布者”或无法直接打开怎么办？",
-      "faq.a6": "桌面端安装包目前尚未签名。Windows 如弹出 SmartScreen 提示可选择“仍要运行”，macOS 首次打开请在访达中右键点击应用并选择“打开”。所有构建源码与哈希校验文件均公开在 GitHub。",
+      "faq.q6": "安装时提示“未知发布者”或“已损坏，无法打开”怎么办？",
+      "faq.a6": "桌面端安装包目前尚未购买代码签名证书。Windows 如弹出 SmartScreen 提示可选择“仍要运行”；macOS 请先将 <code>Jiyue.app</code> 拖入“应用程序”并<strong>推出磁盘映像</strong>，再在终端执行 <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code>（如 Apple 芯片仍提示签名异常，补执行 <code>codesign --force --deep --sign - /Applications/Jiyue.app</code>），之后从“应用程序”打开即可。所有构建源码与哈希校验文件均公开在 GitHub。",
       "ft.hub": "初霁",
       "ft.roadmap": "路线图",
       "ft.sync": "同步文档",
@@ -732,14 +740,14 @@ const firstAndroidKey = rel.androidApk
       "dl.portable": "x64 Portable",
       "dl.portableArm64": "ARM64 Portable",
       "dl.releasePage": "GitHub Releases",
-      "dl.macSub": "Apple Silicon and Intel builds. Drag Jiyue.app into Applications.",
+      "dl.macSub": "Apple Silicon and Intel builds. Drag Jiyue.app into Applications, then eject the DMG.",
       "dl.linuxSub": "x86_64 and ARM64 (glibc ≥ 2.35). Arch Linux users can install from AUR.",
       "dl.andSub": "Universal APK (ARM64 / ARMv7 / x86_64) with built-in update checks and Obtainium support.",
       "dl.apk": "Signed .apk",
       "dl.foss": "FOSS .apk",
       "dl.copy": "Copy",
       "dl.copied": "Copied",
-      "dl.note": "Note: Windows and macOS installers are not signed yet, so your OS may show a security prompt on first launch (Windows: “Run anyway”; macOS: right-click → “Open”). All releases include SHA256SUMS checksums and full source on GitHub.",
+      "dl.note": "Note: Windows and macOS installers are not code-signed yet. On Windows, choose “Run anyway” if SmartScreen warns; on macOS, drag <code>Jiyue.app</code> to Applications and <strong>eject the disk image</strong>—if macOS says it “is damaged and can't be opened”, run <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code> in Terminal (and <code>codesign --force --deep --sign - /Applications/Jiyue.app</code> if Apple Silicon still rejects it) before launching from Applications. All releases include SHA256SUMS checksums and full source on GitHub.",
       "bd.kicker": "Design choices",
       "bd.title": "Focused on writing and organizing notes.",
       "bd.nextTitle": "Planned",
@@ -766,8 +774,8 @@ const firstAndroidKey = rel.androidApk
       "faq.a4": "In owner-only <code>credentials.toml</code> inside your user config directory (never inside the vault, never synced or logged), or loaded via <code>env:NAME</code> / <code>cmd:COMMAND</code>. AI shows a preview before sending.",
       "faq.q5": "Will Jiyue support MCP?",
       "faq.a5": "MCP was supported in an early release and later removed. Notes are plain <code>.md</code> files in a normal folder, so external agents can read and edit them directly without an extra protocol layer. For writing help and vault Q&A, the built-in bring-your-own-key AI assistant is already included.",
-      "faq.q6": "Why does the installer show a security prompt on first launch?",
-      "faq.a6": "Desktop installers are not code-signed yet. On Windows you can choose “Run anyway”, and on macOS right-click the app and choose “Open” on first launch.",
+      "faq.q6": "What if my OS warns “unknown publisher” or “is damaged and can't be opened”?",
+      "faq.a6": "Desktop installers are not code-signed yet. On Windows, choose “Run anyway” if SmartScreen prompts. On macOS, drag <code>Jiyue.app</code> to Applications, <strong>eject the disk image</strong>, and run <code>xattr -dr com.apple.quarantine /Applications/Jiyue.app</code> in Terminal (plus <code>codesign --force --deep --sign - /Applications/Jiyue.app</code> if Apple Silicon still rejects the signature), then launch it from Applications. Full source and SHA256SUMS are published on GitHub.",
       "ft.hub": "Chuji",
       "ft.roadmap": "Roadmap",
       "ft.sync": "Sync Docs",

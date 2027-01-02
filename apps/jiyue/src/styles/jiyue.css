@@ -609,6 +609,17 @@ kbd {
   border-radius: var(--r-md);
 }
 
+.dl-note code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
+  overflow-wrap: anywhere;
+}
+
 /* Boundaries */
 .boundary-grid {
   display: grid;
@@ -772,6 +783,7 @@ kbd {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--fg-primary);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
